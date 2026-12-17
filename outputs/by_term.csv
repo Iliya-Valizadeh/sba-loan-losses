@@ -1,0 +1,4 @@
+group_name,loans,charged_off_loans,loss_rate_by_count,dollars_lent_millions,dollars_lost_millions,loss_rate_by_dollars
+1 Up to 7 years,241242,25260.0,0.1047,29418.5,2781.8,0.0946
+2 7 to 10 years,110646,7099.0,0.0642,40857.0,1562.4,0.0382
+3 Over 10 years,80387,2195.0,0.0273,78798.6,1022.9,0.013

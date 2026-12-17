@@ -1,0 +1,6 @@
+group_name,loans,charged_off_loans,loss_rate_by_count,dollars_lent_millions,dollars_lost_millions,loss_rate_by_dollars
+1 Under 50K,125531,11120.0,0.0886,2796.1,190.7,0.0682
+2 50K to 150K,114246,9266.0,0.0811,9382.8,564.9,0.0602
+3 150K to 350K,84246,7629.0,0.0906,18642.7,1105.1,0.0593
+4 350K to 1M,67900,4561.0,0.0672,38131.1,1508.8,0.0396
+5 Over 1M,40352,1978.0,0.049,80121.3,1997.6,0.0249
