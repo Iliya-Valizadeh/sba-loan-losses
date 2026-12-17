@@ -4,6 +4,8 @@ I used the public record of US government backed small business loans (the SBA 7
 
 Interactive page with a state map: https://iliya-valizadeh.github.io/sba-loan-losses/
 
+Tableau Public version: https://public.tableau.com/views/SmallBusinessLoanLosses/Dashboard1
+
 ## What I found
 
 I looked at 432,275 loans approved from 2010 to 2019 that ended in one of two ways: paid back in full, or written off as a loss. Together they lent $149.1 billion and lost $5.4 billion, which is 3.6 cents per dollar. These are gross losses. They are before any money recovered afterwards and before the government guarantee that covers part of each loan, so they are not what a lender finally loses.
