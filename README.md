@@ -2,6 +2,8 @@
 
 I used the public record of US government backed small business loans (the SBA 7(a) program) to find where lenders lose money. A bank or a risk team could use the same answer to decide which loans need a closer look.
 
+Interactive page with a state map: https://iliya-valizadeh.github.io/sba-loan-losses/
+
 ## What I found
 
 I looked at 432,275 loans approved from 2010 to 2019 that ended in one of two ways: paid back in full, or written off as a loss. Together they lent $149.1 billion and lost $5.4 billion, which is 3.6 cents per dollar. These are gross losses. They are before any money recovered afterwards and before the government guarantee that covers part of each loan, so they are not what a lender finally loses.
@@ -21,14 +23,15 @@ The full tables are in the `outputs` folder, one file per view: sector, size, le
 - Loans still open or cancelled are not counted. About 46,700 loans from 2010 to 2019 are still open, and I did not guess how they will end. If every one of them ended fine, the overall rate would fall from 3.6 to 3.0 cents, so 3.6 is the higher end.
 - There is no prediction model. This describes what happened, not a score for a new loan.
 - Losses are before any money recovered afterwards. The data gives the amount charged off, not what was later collected.
-- The loan dashboard is not built yet. The CSV files are ready to load into Tableau Public.
+- The page below is a static summary. It does not predict which new loan will fail.
 
 ## How it was built
 
 1. Download the two public loan files (links below) into `data/raw`.
 2. `sql/mart.sql` cleans the loans, groups them by sector, size and length, and keeps only loans with a known ending.
 3. `src/pipeline.py` runs the SQL in DuckDB and writes the summary files. It takes about ten seconds for 949,395 loans.
-4. A small test checks the loss rates on a made up file where I know the right answer.
+4. `src/dashboard.py` turns the summary files into one web page, `docs/index.html`, with Plotly.
+5. A small test checks the loss rates on a made up file where I know the right answer.
 
 Run it:
 
@@ -36,6 +39,7 @@ Run it:
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
 .venv\Scripts\python src\pipeline.py
+.venv\Scripts\python src\dashboard.py
 .venv\Scripts\python -m pytest
 ```
 
