@@ -8,20 +8,20 @@ I looked at 432,275 loans approved from 2010 to 2019 that ended in one of two wa
 
 ![Loss by loan length and size](outputs/chart_loss_by_term_and_size.png)
 
-- Loans of 7 years or less lost 9.5 cents per dollar. Loans over 10 years lost 1.3 cents. That is about seven times more.
-- Loans under $50,000 lost 6.8 cents per dollar. Loans over $1 million lost 2.5 cents.
-- at 5.7 cents per dollar. Arts and recreation is next at 5.5 cents.
-- at 3.6 cents, even though they borrowed the most money of any sector ($26.9 billion).
+- Loan length matters most. Loans of 7 years or less lost 9.5 cents per dollar. Loans over 10 years lost 1.3 cents. That is about seven times more.
+- Smaller loans lose more. Loans under $50,000 lost 6.8 cents per dollar. Loans over $1 million lost 2.5 cents.
+- Construction is the riskiest sector at 5.7 cents per dollar. Arts and recreation is next at 5.5 cents.
+- Restaurants and hotels sit near the middle at 3.6 cents, even though they borrowed the most money of any sector ($26.9 billion).
 
 The full tables are in the `outputs` folder, one file per view: sector, size, length, state and year.
 
 ## What I did not do
 
-- A loan approved in 2023 has not had time to go wrong yet, so its loss rate looks different for reasons unrelated to risk. The year file shows them, but the main numbers use 2010 to 2019 only.
-- About 46,700 loans from 2010 to 2019 are still open. I did not guess how they will end.
-- This is a description of what happened, not a score for a new loan.
-- The data gives the amount charged off, not what was later collected.
-- The CSV files are ready to load into Tableau Public.
+- Young loans are left out of the main view. A loan approved in 2023 has not had time to go wrong yet, so its loss rate looks different for reasons unrelated to risk. The year file shows them, but the main numbers use 2010 to 2019 only.
+- Loans still open or cancelled are not counted. About 46,700 loans from 2010 to 2019 are still open, and I did not guess how they will end.
+- There is no prediction model. This describes what happened, not a score for a new loan.
+- Losses are before any money recovered afterwards. The data gives the amount charged off, not what was later collected.
+- The loan dashboard is not built yet. The CSV files are ready to load into Tableau Public.
 
 ## How it was built
 
