@@ -58,7 +58,17 @@ def build(files, out_dir: Path, lo: int = 2010, hi: int = 2019) -> dict:
         "SELECT outcome, COUNT(*) FROM loans_grouped WHERE approval_year BETWEEN ? AND ? GROUP BY 1",
         [lo, hi],
     ).fetchall()
+    # If every open loan turned out fine, the loss rate would be this much lower.
+    lent, lost, open_amt = con.execute(
+        """SELECT COALESCE(SUM(CASE WHEN outcome IN ('paid_in_full','charged_off') THEN amount END), 0),
+                  COALESCE(SUM(charged_off_amount), 0),
+                  COALESCE(SUM(CASE WHEN outcome = 'still_open' THEN amount END), 0)
+           FROM loans_grouped WHERE approval_year BETWEEN ? AND ?""",
+        [lo, hi],
+    ).fetchone()
     checks = {
+        "loss_rate_scored_loans": round(lost / lent, 4) if lent else None,
+        "loss_rate_if_open_loans_all_fine": round(lost / (lent + open_amt), 4) if lent else None,
         "loans_total": con.execute("SELECT COUNT(*) FROM loans").fetchone()[0],
         "loans_scored_2010_2019": con.execute(
             "SELECT COUNT(*) FROM resolved WHERE approval_year BETWEEN ? AND ?", [lo, hi]

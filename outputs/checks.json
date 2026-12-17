@@ -1,11 +1,13 @@
 {
+  "loss_rate_scored_loans": 0.036,
+  "loss_rate_if_open_loans_all_fine": 0.0297,
   "loans_total": 949395,
   "loans_scored_2010_2019": 432275,
   "outcome_mix_2010_2019": {
-    "not_disbursed": 42,
-    "still_open": 46688,
     "paid_in_full": 397721,
+    "still_open": 46688,
     "charged_off": 34554,
-    "cancelled": 66746
+    "cancelled": 66746,
+    "not_disbursed": 42
   }
 }
