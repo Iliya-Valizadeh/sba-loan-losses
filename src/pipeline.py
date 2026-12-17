@@ -47,12 +47,20 @@ def build(files, out_dir: Path, lo: int = 2010, hi: int = 2019) -> dict:
             con.execute(stmt)
 
     out_dir.mkdir(exist_ok=True)
+    frames = []
     for name, col in GROUPS.items():
         # The yearly view shows every year. The rest use only the years old
         # enough for most loans to have finished (2010 to 2019).
         a, b = (2010, 2026) if name == "by_year" else (lo, hi)
         df = con.execute(summary_sql(col).format(lo=a, hi=b)).df()
         df.to_csv(out_dir / f"{name}.csv", index=False)
+        frames.append(df.assign(view=name))
+    # One file with every view stacked, so Tableau needs a single data source.
+    import pandas as pd
+    pd.concat(frames)[["view", "group_name", "loans", "charged_off_loans",
+                       "loss_rate_by_count", "dollars_lent_millions",
+                       "dollars_lost_millions", "loss_rate_by_dollars"]
+                      ].to_csv(out_dir / "dashboard_data.csv", index=False)
 
     mix = con.execute(
         "SELECT outcome, COUNT(*) FROM loans_grouped WHERE approval_year BETWEEN ? AND ? GROUP BY 1",

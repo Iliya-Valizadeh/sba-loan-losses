@@ -4,10 +4,10 @@
   "loans_total": 949395,
   "loans_scored_2010_2019": 432275,
   "outcome_mix_2010_2019": {
-    "paid_in_full": 397721,
+    "not_disbursed": 42,
     "still_open": 46688,
     "charged_off": 34554,
     "cancelled": 66746,
-    "not_disbursed": 42
+    "paid_in_full": 397721
   }
 }
