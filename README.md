@@ -34,6 +34,7 @@ The full tables are in the `outputs` folder, one file per view: sector, size, le
 3. `src/pipeline.py` runs the SQL in DuckDB and writes the summary files. It takes about ten seconds for 949,395 loans.
 4. `src/dashboard.py` turns the summary files into one web page, `docs/index.html`, with Plotly.
 5. A small test checks the loss rates on a made up file where I know the right answer.
+6. `src/delta_store.py` saves the cleaned loans as a Delta Lake table split by approval year, reads it back, and rebuilds the five summaries from that copy. Every group matches the DuckDB result exactly (949,395 loans, 17 files, see `outputs/delta_check.md`). It uses the delta-rs library, so it needs no Java. I did not use Spark.
 
 Run it:
 
@@ -42,6 +43,7 @@ python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
 .venv\Scripts\python src\pipeline.py
 .venv\Scripts\python src\dashboard.py
+.venv\Scripts\python src\delta_store.py
 .venv\Scripts\python -m pytest
 ```
 

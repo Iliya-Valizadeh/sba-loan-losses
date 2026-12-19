@@ -3,3 +3,7 @@ data/raw/
 __pycache__/
 .pytest_cache/
 *.pyc
+.hadoop/
+.venv-spark/
+data/delta/
+outputs_spark/_tmp/
