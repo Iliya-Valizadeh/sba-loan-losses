@@ -31,10 +31,11 @@ The full tables are in the `outputs` folder, one file per view: sector, size, le
 
 1. Download the two public loan files (links below) into `data/raw`.
 2. `sql/mart.sql` cleans the loans, groups them by sector, size and length, and keeps only loans with a known ending.
-3. `src/pipeline.py` runs the SQL in DuckDB and writes the summary files. It takes about ten seconds for 949,395 loans.
+3. `src/pipeline.py` runs the SQL in DuckDB and writes the summary files. It takes under ten seconds for 949,395 loans.
 4. `src/dashboard.py` turns the summary files into one web page, `docs/index.html`, with Plotly.
 5. A small test checks the loss rates on a made up file where I know the right answer.
-6. `src/delta_store.py` saves the cleaned loans as a Delta Lake table split by approval year, reads it back, and rebuilds the five summaries from that copy. Every group matches the DuckDB result exactly (949,395 loans, 17 files, see `outputs/delta_check.md`). It uses the delta-rs library, so it needs no Java. I did not use Spark.
+6. `src/delta_store.py` saves the cleaned loans as a Delta Lake table split by approval year, reads it back, and rebuilds the five summaries from that copy. Every group matches the DuckDB result exactly (949,395 loans, 17 files, see `outputs/delta_check.md`). It uses the delta-rs library, so it needs no Java.
+7. `src/spark_pipeline.py` rebuilds the same five summaries with PySpark 3.5 in local mode. It reads the raw files into Spark, runs the same `sql/mart.sql` rules with Spark SQL and compares each group with DuckDB. All 949,395 loans and every loan count match. Rates differ by at most 0.0001, the last rounded digit (see `outputs/spark_check.md`). It needs Java 17 and runs on one laptop, not a cluster.
 
 Run it:
 
@@ -46,6 +47,8 @@ python -m venv .venv
 .venv\Scripts\python src\delta_store.py
 .venv\Scripts\python -m pytest
 ```
+
+The Spark check runs in its own environment with Java 17 installed: `pip install pyspark==3.5.3 pandas duckdb pytest`, then `python src\spark_pipeline.py`.
 
 Data: the SBA 7(a) loan files for fiscal years 2010 to 2019 and 2020 to now, as of September 30, 2026, from [data.sba.gov](https://data.sba.gov/dataset/7a-504-foia). They are public domain.
 

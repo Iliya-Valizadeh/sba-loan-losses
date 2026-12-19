@@ -1,0 +1,133 @@
+"""The same loss summaries as pipeline.py, rebuilt with PySpark and checked against DuckDB.
+
+Run (needs Java 17 and pyspark):  python src/spark_pipeline.py
+Reads data/raw/*.csv into Spark, applies sql/mart.sql with Spark SQL, builds the five
+summaries and compares them with the DuckDB results in outputs/. Writes
+outputs/spark_check.md. Spark itself writes no files, so on Windows it runs without
+Hadoop's winutils; the Delta table is written separately by src/delta_store.py.
+"""
+
+from __future__ import annotations
+
+import glob
+import re
+import sys
+import time
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent.parent
+GROUPS = {
+    "by_sector": "sector",
+    "by_size": "size_band",
+    "by_term": "term_band",
+    "by_state": "state",
+    "by_year": "approval_year",
+}
+CHECK_COLS = ("loans", "charged_off_loans", "loss_rate_by_count", "dollars_lost_millions", "loss_rate_by_dollars")
+
+
+def mart_sql_for_spark() -> list[str]:
+    """Reuse sql/mart.sql so both engines apply the same rules. Only the source and the
+    table statements change: Spark reads from a temp view and creates temp views."""
+    text = (ROOT / "sql" / "mart.sql").read_text(encoding="utf-8")
+    text = re.sub(r"FROM read_csv\(\{files\}.*?\)\r?\n", "FROM raw\n", text, flags=re.S)
+    text = text.replace("CREATE OR REPLACE TABLE", "CREATE OR REPLACE TEMPORARY VIEW")
+    text = re.sub(r"--[^\n]*", "", text)
+    return [s for s in text.split(";") if s.strip()]
+
+
+def summary_sql(col: str, lo: int, hi: int) -> str:
+    return f"""
+        SELECT CAST({col} AS STRING) AS group_name,
+               COUNT(*) AS loans,
+               SUM(CASE WHEN outcome = 'charged_off' THEN 1 ELSE 0 END) AS charged_off_loans,
+               ROUND(AVG(CASE WHEN outcome = 'charged_off' THEN 1.0 ELSE 0.0 END), 4) AS loss_rate_by_count,
+               ROUND(SUM(amount) / 1e6, 1) AS dollars_lent_millions,
+               ROUND(SUM(charged_off_amount) / 1e6, 1) AS dollars_lost_millions,
+               ROUND(SUM(charged_off_amount) / SUM(amount), 4) AS loss_rate_by_dollars
+        FROM resolved WHERE approval_year BETWEEN {lo} AND {hi}
+        GROUP BY 1 HAVING COUNT(*) >= 200 ORDER BY loss_rate_by_dollars DESC
+    """
+
+
+def spark_session():  # type: ignore[no-untyped-def]
+    from pyspark.sql import SparkSession
+
+    spark = (
+        SparkSession.builder.master("local[*]")
+        .appName("sba-loan-losses")
+        .config("spark.driver.memory", "4g")
+        .config("spark.sql.shuffle.partitions", "8")
+        .config("spark.ui.enabled", "false")
+        .getOrCreate()
+    )
+    spark.sparkContext.setLogLevel("ERROR")
+    return spark
+
+
+def build(spark, files: list[str], lo: int = 2010, hi: int = 2019) -> tuple[int, dict[str, pd.DataFrame]]:  # type: ignore[no-untyped-def]
+    # All columns stay text, as in DuckDB. Some quoted fields hold line breaks, so multiLine
+    # is needed or Spark splits those rows and the counts drift from DuckDB.
+    raw = spark.read.option("header", True).option("multiLine", True).option("escape", '"').csv(files)
+    raw.createOrReplaceTempView("raw")
+    for stmt in mart_sql_for_spark():
+        spark.sql(stmt)
+    n = int(spark.table("loans_grouped").count())
+    out = {}
+    for name, col in GROUPS.items():
+        a, b = (2010, 2026) if name == "by_year" else (lo, hi)
+        out[name] = spark.sql(summary_sql(col, a, b)).toPandas()
+    return n, out
+
+
+def compare(frames: dict[str, pd.DataFrame], duck_dir: Path) -> list[tuple[str, int, int, int, float]]:
+    """Per summary: groups, groups in one result only, largest count gap, largest gap in
+    the rounded rates and dollar totals."""
+    rows = []
+    for name, sdf in frames.items():
+        ddf = pd.read_csv(duck_dir / f"{name}.csv", dtype={"group_name": str})
+        sdf = sdf.assign(group_name=sdf["group_name"].astype(str))
+        m = sdf.merge(ddf, on="group_name", suffixes=("_s", "_d"), how="outer", indicator=True)
+        both = m[m["_merge"] == "both"]
+
+        def gap(c: str) -> float:
+            return float((both[f"{c}_s"].astype(float) - both[f"{c}_d"].astype(float)).abs().max())
+
+        counts = int(max(gap(c) for c in ("loans", "charged_off_loans")))
+        values = max(gap(c) for c in ("loss_rate_by_count", "dollars_lost_millions", "loss_rate_by_dollars"))
+        rows.append((name, len(sdf), int((m["_merge"] != "both").sum()), counts, values))
+    return rows
+
+
+def main() -> None:
+    files = sorted(glob.glob(str(ROOT / "data" / "raw" / "*.csv")))
+    if not files:
+        sys.exit("No CSV files in data/raw. See README for the download links.")
+    spark = spark_session()
+    t0 = time.perf_counter()
+    n, frames = build(spark, files)
+    secs = time.perf_counter() - t0
+    version = spark.version
+    spark.stop()
+    res = compare(frames, ROOT / "outputs")
+    lines = [
+        "# Spark check",
+        "",
+        f"Generated by `python src/spark_pipeline.py` with PySpark {version} in local mode. "
+        f"{n:,} cleaned loans built from the raw CSVs with the same sql/mart.sql rules, "
+        f"summarised with Spark SQL in {secs:.0f} seconds and compared with the DuckDB results in `outputs/`.",
+        "",
+        "| Summary | Groups | Groups in one result only | Largest loan count gap | Largest rate or dollar gap |",
+        "|---|---|---|---|---|",
+    ]
+    lines += [f"| {a} | {b} | {c} | {d} | {e:.4f} |" for a, b, c, d, e in res]
+    lines += ["", "A gap of 0.0001 in a rate is the last rounded digit: Spark and DuckDB add the "
+              "same numbers in a different order, so a value on a rounding edge can land either side."]
+    (ROOT / "outputs" / "spark_check.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()
