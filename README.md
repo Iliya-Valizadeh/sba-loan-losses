@@ -25,7 +25,7 @@ The full tables are in the `outputs` folder, one file per view: sector, size, le
 - Loans still open or cancelled are not counted. About 46,700 loans from 2010 to 2019 are still open, and I did not guess how they will end. If every one of them ended fine, the overall rate would fall from 3.6 to 3.0 cents, so 3.6 is the higher end.
 - There is no prediction model. This describes what happened, not a score for a new loan.
 - Losses are before any money recovered afterwards. The data gives the amount charged off, not what was later collected.
-- The page below is a static summary. It does not predict which new loan will fail.
+- The page linked above is a static summary. It does not predict which new loan will fail.
 
 ## Three questions a bank reviewer would ask
 
@@ -33,7 +33,7 @@ A risk reviewer read this and raised three objections. Here is what the data say
 
 ### 1. About 46,700 loans are still open. Does that change the answer?
 
-It changes the size of the loss rate, not the ranking. I gave the open loans two fates. In the first, every open loan ends with no loss. That is the lowest the rate can be. In the second, open loans go bad at the rate of closed loans of the same length band and approval year.
+Long loans approved in 2018 and 2019 have had less time to fail, and the open-loan bounds below are the check for that. It changes the size of the loss rate, not the ranking. I gave the open loans two fates. In the first, every open loan ends with no loss. That is the lowest the rate can be. In the second, open loans go bad at the rate of closed loans of the same length band and approval year.
 
 | Loans | Closed loans only | All open end fine | Open follow closed rate |
 |---|---|---|---|
@@ -47,7 +47,7 @@ Short loans lose about 9 times more than long loans in the first case and 7.7 ti
 
 The data has no field for what the loan was spent on, so I cannot test "long loans are for property" directly. I checked what I could.
 
-- Size. Inside every size band, loans up to 7 years lose more than loans over 10 years. Between $350,000 and $1 million the gap is 12.3 cents against 1.4 cents. Under $50,000 it is 6.9 against 4.1, but only 1,395 long loans are in that cell.
+- Size. Inside every size band, loans up to 7 years lose more than loans over 10 years. In the band over 350K to 1M the gap is 12.3 cents against 1.4 cents. Under $50,000 it is 6.9 against 4.1, but only 1,395 long loans are in that cell.
 - Sector. In construction, restaurants and hotels, retail, professional services and health care, short loans lose 7.1 to 15.3 cents. Long loans lose 0.7 to 1.6 cents.
 - Real estate. Only 4.1 percent of long loans are to real estate firms, and that is the borrower's industry, not the loan's purpose.
 - Collateral. The data has a yes or no flag, not a value. Yes is on 91 percent of long loans and 63 percent of short ones. Short loans lose about the same with it (9.5 cents) and without it (9.2 cents). Long loans lose 1.3 and 1.5 cents.
