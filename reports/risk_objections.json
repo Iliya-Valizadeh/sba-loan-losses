@@ -1,0 +1,460 @@
+{
+  "open_loans": [
+    {
+      "group": "1 Up to 7 years",
+      "open_loans": 3076,
+      "closed_only": 0.0946,
+      "lower_bound": 0.0902,
+      "middle_case": 0.0958
+    },
+    {
+      "group": "2 7 to 10 years",
+      "open_loans": 18179,
+      "closed_only": 0.0382,
+      "lower_bound": 0.0329,
+      "middle_case": 0.0394
+    },
+    {
+      "group": "3 Over 10 years",
+      "open_loans": 25433,
+      "closed_only": 0.013,
+      "lower_bound": 0.01,
+      "middle_case": 0.0124
+    },
+    {
+      "group": "All loans",
+      "open_loans": 46688,
+      "closed_only": 0.036,
+      "lower_bound": 0.0297,
+      "middle_case": 0.0337
+    }
+  ],
+  "term_controls": [
+    {
+      "dimension": "size_band",
+      "group": "1 Under 50K",
+      "term_band": "1 Up to 7 years",
+      "loans": 107178,
+      "loss_rate": 0.0695
+    },
+    {
+      "dimension": "size_band",
+      "group": "1 Under 50K",
+      "term_band": "2 7 to 10 years",
+      "loans": 16958,
+      "loss_rate": 0.0617
+    },
+    {
+      "dimension": "size_band",
+      "group": "1 Under 50K",
+      "term_band": "3 Over 10 years",
+      "loans": 1395,
+      "loss_rate": 0.0405
+    },
+    {
+      "dimension": "size_band",
+      "group": "2 50K to 150K",
+      "term_band": "1 Up to 7 years",
+      "loans": 82357,
+      "loss_rate": 0.0684
+    },
+    {
+      "dimension": "size_band",
+      "group": "2 50K to 150K",
+      "term_band": "2 7 to 10 years",
+      "loans": 25326,
+      "loss_rate": 0.0504
+    },
+    {
+      "dimension": "size_band",
+      "group": "2 50K to 150K",
+      "term_band": "3 Over 10 years",
+      "loans": 6563,
+      "loss_rate": 0.0154
+    },
+    {
+      "dimension": "size_band",
+      "group": "3 150K to 350K",
+      "term_band": "1 Up to 7 years",
+      "loans": 34924,
+      "loss_rate": 0.0869
+    },
+    {
+      "dimension": "size_band",
+      "group": "3 150K to 350K",
+      "term_band": "2 7 to 10 years",
+      "loans": 33520,
+      "loss_rate": 0.0559
+    },
+    {
+      "dimension": "size_band",
+      "group": "3 150K to 350K",
+      "term_band": "3 Over 10 years",
+      "loans": 15802,
+      "loss_rate": 0.0137
+    },
+    {
+      "dimension": "size_band",
+      "group": "4 350K to 1M",
+      "term_band": "1 Up to 7 years",
+      "loans": 13038,
+      "loss_rate": 0.1228
+    },
+    {
+      "dimension": "size_band",
+      "group": "4 350K to 1M",
+      "term_band": "2 7 to 10 years",
+      "loans": 25676,
+      "loss_rate": 0.0354
+    },
+    {
+      "dimension": "size_band",
+      "group": "4 350K to 1M",
+      "term_band": "3 Over 10 years",
+      "loans": 29186,
+      "loss_rate": 0.0136
+    },
+    {
+      "dimension": "size_band",
+      "group": "5 Over 1M",
+      "term_band": "1 Up to 7 years",
+      "loans": 3745,
+      "loss_rate": 0.1098
+    },
+    {
+      "dimension": "size_band",
+      "group": "5 Over 1M",
+      "term_band": "2 7 to 10 years",
+      "loans": 9166,
+      "loss_rate": 0.0307
+    },
+    {
+      "dimension": "size_band",
+      "group": "5 Over 1M",
+      "term_band": "3 Over 10 years",
+      "loans": 27441,
+      "loss_rate": 0.0127
+    },
+    {
+      "dimension": "sector",
+      "group": "Construction",
+      "term_band": "1 Up to 7 years",
+      "loans": 33460,
+      "loss_rate": 0.0969
+    },
+    {
+      "dimension": "sector",
+      "group": "Construction",
+      "term_band": "2 7 to 10 years",
+      "loans": 9012,
+      "loss_rate": 0.0476
+    },
+    {
+      "dimension": "sector",
+      "group": "Construction",
+      "term_band": "3 Over 10 years",
+      "loans": 3989,
+      "loss_rate": 0.014
+    },
+    {
+      "dimension": "sector",
+      "group": "Health care",
+      "term_band": "1 Up to 7 years",
+      "loans": 18714,
+      "loss_rate": 0.0945
+    },
+    {
+      "dimension": "sector",
+      "group": "Health care",
+      "term_band": "2 7 to 10 years",
+      "loans": 10044,
+      "loss_rate": 0.0292
+    },
+    {
+      "dimension": "sector",
+      "group": "Health care",
+      "term_band": "3 Over 10 years",
+      "loans": 10508,
+      "loss_rate": 0.0069
+    },
+    {
+      "dimension": "sector",
+      "group": "Professional services",
+      "term_band": "1 Up to 7 years",
+      "loans": 27962,
+      "loss_rate": 0.0711
+    },
+    {
+      "dimension": "sector",
+      "group": "Professional services",
+      "term_band": "2 7 to 10 years",
+      "loans": 9912,
+      "loss_rate": 0.0326
+    },
+    {
+      "dimension": "sector",
+      "group": "Professional services",
+      "term_band": "3 Over 10 years",
+      "loans": 5524,
+      "loss_rate": 0.01
+    },
+    {
+      "dimension": "sector",
+      "group": "Restaurants and hotels",
+      "term_band": "1 Up to 7 years",
+      "loans": 22661,
+      "loss_rate": 0.1528
+    },
+    {
+      "dimension": "sector",
+      "group": "Restaurants and hotels",
+      "term_band": "2 7 to 10 years",
+      "loans": 16502,
+      "loss_rate": 0.0516
+    },
+    {
+      "dimension": "sector",
+      "group": "Restaurants and hotels",
+      "term_band": "3 Over 10 years",
+      "loans": 16059,
+      "loss_rate": 0.0154
+    },
+    {
+      "dimension": "sector",
+      "group": "Retail",
+      "term_band": "1 Up to 7 years",
+      "loans": 30030,
+      "loss_rate": 0.1181
+    },
+    {
+      "dimension": "sector",
+      "group": "Retail",
+      "term_band": "2 7 to 10 years",
+      "loans": 16513,
+      "loss_rate": 0.0389
+    },
+    {
+      "dimension": "sector",
+      "group": "Retail",
+      "term_band": "3 Over 10 years",
+      "loans": 12495,
+      "loss_rate": 0.0162
+    },
+    {
+      "dimension": "collateral",
+      "group": "N",
+      "term_band": "1 Up to 7 years",
+      "loans": 89929,
+      "loss_rate": 0.0924
+    },
+    {
+      "dimension": "collateral",
+      "group": "N",
+      "term_band": "2 7 to 10 years",
+      "loans": 28237,
+      "loss_rate": 0.0546
+    },
+    {
+      "dimension": "collateral",
+      "group": "N",
+      "term_band": "3 Over 10 years",
+      "loans": 7202,
+      "loss_rate": 0.0149
+    },
+    {
+      "dimension": "collateral",
+      "group": "Y",
+      "term_band": "1 Up to 7 years",
+      "loans": 151313,
+      "loss_rate": 0.0951
+    },
+    {
+      "dimension": "collateral",
+      "group": "Y",
+      "term_band": "2 7 to 10 years",
+      "loans": 82409,
+      "loss_rate": 0.036
+    },
+    {
+      "dimension": "collateral",
+      "group": "Y",
+      "term_band": "3 Over 10 years",
+      "loans": 73185,
+      "loss_rate": 0.0128
+    },
+    {
+      "dimension": "revolver",
+      "group": "N",
+      "term_band": "1 Up to 7 years",
+      "loans": 115771,
+      "loss_rate": 0.1267
+    },
+    {
+      "dimension": "revolver",
+      "group": "N",
+      "term_band": "2 7 to 10 years",
+      "loans": 95139,
+      "loss_rate": 0.0391
+    },
+    {
+      "dimension": "revolver",
+      "group": "N",
+      "term_band": "3 Over 10 years",
+      "loans": 80354,
+      "loss_rate": 0.013
+    },
+    {
+      "dimension": "revolver",
+      "group": "Y",
+      "term_band": "1 Up to 7 years",
+      "loans": 125471,
+      "loss_rate": 0.0465
+    },
+    {
+      "dimension": "revolver",
+      "group": "Y",
+      "term_band": "2 7 to 10 years",
+      "loans": 15507,
+      "loss_rate": 0.0187
+    }
+  ],
+  "mix_by_term": [
+    {
+      "term_band": "1 Up to 7 years",
+      "share_collateral_y": 0.6272,
+      "share_real_estate_sector": 0.0176,
+      "share_revolver": 0.5201,
+      "median_amount": 50000.0
+    },
+    {
+      "term_band": "2 7 to 10 years",
+      "share_collateral_y": 0.7448,
+      "share_real_estate_sector": 0.0158,
+      "share_revolver": 0.1401,
+      "median_amount": 199000.0
+    },
+    {
+      "term_band": "3 Over 10 years",
+      "share_collateral_y": 0.9104,
+      "share_real_estate_sector": 0.0413,
+      "share_revolver": 0.0004,
+      "median_amount": 630000.0
+    }
+  ],
+  "standardised_by_term": [
+    {
+      "term_band": "1 Up to 7 years",
+      "loss_rate": 0.146
+    },
+    {
+      "term_band": "2 7 to 10 years",
+      "loss_rate": 0.0389
+    },
+    {
+      "term_band": "3 Over 10 years",
+      "loss_rate": 0.0139
+    }
+  ],
+  "lender_share": [
+    {
+      "dimension": "term_band",
+      "group": "1 Up to 7 years",
+      "dollars_lent_millions": 29418.5,
+      "gross_loss_millions": 2781.8,
+      "lender_loss_estimate_millions": 810.4,
+      "gross_rate": 0.0946,
+      "lender_rate_estimate": 0.0275,
+      "avg_guaranteed_share": 0.665
+    },
+    {
+      "dimension": "term_band",
+      "group": "2 7 to 10 years",
+      "dollars_lent_millions": 40857.0,
+      "gross_loss_millions": 1562.4,
+      "lender_loss_estimate_millions": 358.7,
+      "gross_rate": 0.0382,
+      "lender_rate_estimate": 0.0088,
+      "avg_guaranteed_share": 0.754
+    },
+    {
+      "dimension": "term_band",
+      "group": "3 Over 10 years",
+      "dollars_lent_millions": 78798.6,
+      "gross_loss_millions": 1022.9,
+      "lender_loss_estimate_millions": 230.5,
+      "gross_rate": 0.013,
+      "lender_rate_estimate": 0.0029,
+      "avg_guaranteed_share": 0.76
+    },
+    {
+      "dimension": "term_band",
+      "group": "All loans",
+      "dollars_lent_millions": 149074.0,
+      "gross_loss_millions": 5367.1,
+      "lender_loss_estimate_millions": 1399.7,
+      "gross_rate": 0.036,
+      "lender_rate_estimate": 0.0094,
+      "avg_guaranteed_share": 0.74
+    },
+    {
+      "dimension": "size_band",
+      "group": "1 Under 50K",
+      "dollars_lent_millions": 2796.1,
+      "gross_loss_millions": 190.7,
+      "lender_loss_estimate_millions": 84.6,
+      "gross_rate": 0.0682,
+      "lender_rate_estimate": 0.0303,
+      "avg_guaranteed_share": 0.544
+    },
+    {
+      "dimension": "size_band",
+      "group": "2 50K to 150K",
+      "dollars_lent_millions": 9382.8,
+      "gross_loss_millions": 564.9,
+      "lender_loss_estimate_millions": 192.7,
+      "gross_rate": 0.0602,
+      "lender_rate_estimate": 0.0205,
+      "avg_guaranteed_share": 0.625
+    },
+    {
+      "dimension": "size_band",
+      "group": "3 150K to 350K",
+      "dollars_lent_millions": 18642.7,
+      "gross_loss_millions": 1105.1,
+      "lender_loss_estimate_millions": 292.2,
+      "gross_rate": 0.0593,
+      "lender_rate_estimate": 0.0157,
+      "avg_guaranteed_share": 0.694
+    },
+    {
+      "dimension": "size_band",
+      "group": "4 350K to 1M",
+      "dollars_lent_millions": 38131.1,
+      "gross_loss_millions": 1508.8,
+      "lender_loss_estimate_millions": 373.5,
+      "gross_rate": 0.0396,
+      "lender_rate_estimate": 0.0098,
+      "avg_guaranteed_share": 0.753
+    },
+    {
+      "dimension": "size_band",
+      "group": "5 Over 1M",
+      "dollars_lent_millions": 80121.3,
+      "gross_loss_millions": 1997.6,
+      "lender_loss_estimate_millions": 456.6,
+      "gross_rate": 0.0249,
+      "lender_rate_estimate": 0.0057,
+      "avg_guaranteed_share": 0.765
+    },
+    {
+      "dimension": "size_band",
+      "group": "All loans",
+      "dollars_lent_millions": 149074.0,
+      "gross_loss_millions": 5367.1,
+      "lender_loss_estimate_millions": 1399.7,
+      "gross_rate": 0.036,
+      "lender_rate_estimate": 0.0094,
+      "avg_guaranteed_share": 0.74
+    }
+  ]
+}

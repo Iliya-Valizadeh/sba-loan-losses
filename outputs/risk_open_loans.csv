@@ -1,0 +1,5 @@
+group,open_loans,closed_only,lower_bound,middle_case
+1 Up to 7 years,3076,0.0946,0.0902,0.0958
+2 7 to 10 years,18179,0.0382,0.0329,0.0394
+3 Over 10 years,25433,0.013,0.01,0.0124
+All loans,46688,0.036,0.0297,0.0337

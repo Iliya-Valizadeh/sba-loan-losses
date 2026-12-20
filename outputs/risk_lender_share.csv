@@ -1,0 +1,11 @@
+dimension,group,dollars_lent_millions,gross_loss_millions,lender_loss_estimate_millions,gross_rate,lender_rate_estimate,avg_guaranteed_share
+term_band,1 Up to 7 years,29418.5,2781.8,810.4,0.0946,0.0275,0.665
+term_band,2 7 to 10 years,40857.0,1562.4,358.7,0.0382,0.0088,0.754
+term_band,3 Over 10 years,78798.6,1022.9,230.5,0.013,0.0029,0.76
+term_band,All loans,149074.0,5367.1,1399.7,0.036,0.0094,0.74
+size_band,1 Under 50K,2796.1,190.7,84.6,0.0682,0.0303,0.544
+size_band,2 50K to 150K,9382.8,564.9,192.7,0.0602,0.0205,0.625
+size_band,3 150K to 350K,18642.7,1105.1,292.2,0.0593,0.0157,0.694
+size_band,4 350K to 1M,38131.1,1508.8,373.5,0.0396,0.0098,0.753
+size_band,5 Over 1M,80121.3,1997.6,456.6,0.0249,0.0057,0.765
+size_band,All loans,149074.0,5367.1,1399.7,0.036,0.0094,0.74
