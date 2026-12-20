@@ -1,0 +1,42 @@
+dimension,group,term_band,loans,loss_rate
+size_band,1 Under 50K,1 Up to 7 years,107178,0.0695
+size_band,1 Under 50K,2 7 to 10 years,16958,0.0617
+size_band,1 Under 50K,3 Over 10 years,1395,0.0405
+size_band,2 50K to 150K,1 Up to 7 years,82357,0.0684
+size_band,2 50K to 150K,2 7 to 10 years,25326,0.0504
+size_band,2 50K to 150K,3 Over 10 years,6563,0.0154
+size_band,3 150K to 350K,1 Up to 7 years,34924,0.0869
+size_band,3 150K to 350K,2 7 to 10 years,33520,0.0559
+size_band,3 150K to 350K,3 Over 10 years,15802,0.0137
+size_band,4 350K to 1M,1 Up to 7 years,13038,0.1228
+size_band,4 350K to 1M,2 7 to 10 years,25676,0.0354
+size_band,4 350K to 1M,3 Over 10 years,29186,0.0136
+size_band,5 Over 1M,1 Up to 7 years,3745,0.1098
+size_band,5 Over 1M,2 7 to 10 years,9166,0.0307
+size_band,5 Over 1M,3 Over 10 years,27441,0.0127
+sector,Construction,1 Up to 7 years,33460,0.0969
+sector,Construction,2 7 to 10 years,9012,0.0476
+sector,Construction,3 Over 10 years,3989,0.014
+sector,Health care,1 Up to 7 years,18714,0.0945
+sector,Health care,2 7 to 10 years,10044,0.0292
+sector,Health care,3 Over 10 years,10508,0.0069
+sector,Professional services,1 Up to 7 years,27962,0.0711
+sector,Professional services,2 7 to 10 years,9912,0.0326
+sector,Professional services,3 Over 10 years,5524,0.01
+sector,Restaurants and hotels,1 Up to 7 years,22661,0.1528
+sector,Restaurants and hotels,2 7 to 10 years,16502,0.0516
+sector,Restaurants and hotels,3 Over 10 years,16059,0.0154
+sector,Retail,1 Up to 7 years,30030,0.1181
+sector,Retail,2 7 to 10 years,16513,0.0389
+sector,Retail,3 Over 10 years,12495,0.0162
+collateral,N,1 Up to 7 years,89929,0.0924
+collateral,N,2 7 to 10 years,28237,0.0546
+collateral,N,3 Over 10 years,7202,0.0149
+collateral,Y,1 Up to 7 years,151313,0.0951
+collateral,Y,2 7 to 10 years,82409,0.036
+collateral,Y,3 Over 10 years,73185,0.0128
+revolver,N,1 Up to 7 years,115771,0.1267
+revolver,N,2 7 to 10 years,95139,0.0391
+revolver,N,3 Over 10 years,80354,0.013
+revolver,Y,1 Up to 7 years,125471,0.0465
+revolver,Y,2 7 to 10 years,15507,0.0187

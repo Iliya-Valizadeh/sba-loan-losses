@@ -24,3 +24,24 @@ Every number in README.md and where it comes from. Re-run `python src/pipeline.p
 | Delta vs DuckDB | exact match | outputs/delta_check.md, largest difference 0.0000 |
 | PySpark version | 3.5 (3.5.3) | outputs/spark_check.md |
 | Spark vs DuckDB | all loan counts match, rates within 0.0001 | outputs/spark_check.md |
+| Open loans, all end fine, up to 7 years / over 10 years | 9.0 cents / 1.0 cent | outputs/risk_open_loans.csv `lower_bound` 0.0902, 0.0100 |
+| Open loans follow closed rate, overall | 3.4 cents | outputs/risk_open_loans.csv `middle_case` 0.0337 |
+| Open loans follow closed rate, up to 7 years / over 10 years | 9.6 cents / 1.2 cents | outputs/risk_open_loans.csv `middle_case` 0.0958, 0.0124 |
+| Short vs long ratio, open loans end fine / follow closed rate | 9 times / 7.7 times | 0.0902 / 0.0100, 0.0958 / 0.0124 |
+| Open loans by length band | 25,433 over 10 years, 3,076 up to 7 years | outputs/risk_open_loans.csv `open_loans` |
+| Mid size band, short vs long | 12.3 vs 1.4 cents | outputs/risk_term_controls.csv, size_band 4 Over 350K to 1M: 0.1228, 0.0136 |
+| Under $50,000, short vs long | 6.9 vs 4.1 cents, 1,395 long loans | outputs/risk_term_controls.csv 0.0695, 0.0405, loans 1,395 |
+| Five sectors, short loans / long loans | 7.1 to 15.3 cents / 0.7 to 1.6 cents | outputs/risk_term_controls.csv, sector rows |
+| Long loans to real estate firms | 4.1 percent | reports/risk_objections.json `share_real_estate_sector` 0.0413 |
+| Collateral flag Yes, long / short loans | 91 percent / 63 percent | reports/risk_objections.json `share_collateral_y` 0.9104, 0.6272 |
+| Short loans with / without collateral flag | 9.5 / 9.2 cents | outputs/risk_term_controls.csv collateral 0.0951, 0.0924 |
+| Long loans with / without collateral flag | 1.3 / 1.5 cents | outputs/risk_term_controls.csv 0.0128, 0.0149 |
+| Same size and sector mix, short / long | 14.6 / 1.4 cents | reports/risk_objections.json `standardised_by_term` 0.1460, 0.0139 |
+| Short loans that are revolving lines | 52 percent | reports/risk_objections.json `share_revolver` 0.5201 |
+| Short loans not revolving | 12.7 cents | outputs/risk_term_controls.csv revolver N 0.1267 |
+| Average guaranteed share | 74 percent | outputs/risk_lender_share.csv `avg_guaranteed_share` 0.74 |
+| Lender share of loss, estimated | 0.9 cents, $1.4 billion | outputs/risk_lender_share.csv 0.0094, 1,399.7 |
+| Lender share, up to 7 years / over 10 years | 2.8 / 0.3 cents | outputs/risk_lender_share.csv 0.0275, 0.0029 |
+| Lender share, under $50,000 / over $1 million | 3.0 / 0.6 cents | outputs/risk_lender_share.csv 0.0303, 0.0057 |
+| Guarantee share, under $50,000 / up to 7 years | 54 percent / 67 percent | outputs/risk_lender_share.csv 0.544, 0.665 |
+| Lender-share ratio short vs long | about 9 times | 0.0275 / 0.0029 (9.5) |
