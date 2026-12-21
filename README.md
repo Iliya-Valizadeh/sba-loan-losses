@@ -13,6 +13,7 @@ I looked at 432,275 loans approved from 2010 to 2019 that ended in one of two wa
 ![Loss by loan length and size](outputs/chart_loss_by_term_and_size.png)
 
 - Loan length matters most. Loans of 7 years or less lost 9.5 cents per dollar. Loans over 10 years lost 1.3 cents. That is about seven times more. I tested the idea that long loans are mostly for property. The data does not support it as the whole story (see the questions below).
+- These rates come from a sample of loans, so I put 95 percent intervals on them (1,000 bootstrap resamples of the loans). Overall: 3.5 to 3.7 cents. Up to 7 years: 9.2 to 9.7 cents. Over 10 years: 1.2 to 1.4 cents. The gap between short and long is 8.2 cents, with an interval of 7.9 to 8.4 cents. The intervals are narrow and the gap is far from zero. They only cover loan-to-loan noise, not the open loans or the missing recoveries described below. Run `python src/loss_intervals.py`.
 - Smaller loans lose more. Loans under $50,000 lost 6.8 cents per dollar. Loans over $1 million lost 2.5 cents.
 - Construction is the riskiest sector at 5.7 cents per dollar. Arts and recreation is next at 5.5 cents.
 - Restaurants and hotels sit near the middle at 3.6 cents, even though they borrowed the most money of any sector ($26.9 billion).

@@ -45,3 +45,8 @@ Every number in README.md and where it comes from. Re-run `python src/pipeline.p
 | Lender share, under $50,000 / over $1 million | 3.0 / 0.6 cents | outputs/risk_lender_share.csv 0.0303, 0.0057 |
 | Guarantee share, under $50,000 / up to 7 years | 54 percent / 67 percent | outputs/risk_lender_share.csv 0.544, 0.665 |
 | Lender-share ratio short vs long | about 9 times | 0.0275 / 0.0029 (9.5) |
+| 95% interval, overall loss per dollar | 3.5 to 3.7 cents | reports/loss_intervals.json `rates.overall` 0.0352, 0.0368. Reproduce: `python src/loss_intervals.py` |
+| 95% interval, up to 7 years | 9.2 to 9.7 cents | reports/loss_intervals.json `rates.short` 0.0922, 0.097. Reproduce: `python src/loss_intervals.py` |
+| 95% interval, over 10 years | 1.2 to 1.4 cents | reports/loss_intervals.json `rates.long` 0.0121, 0.0139. Reproduce: `python src/loss_intervals.py` |
+| Short minus long gap, with 95% interval | 8.2 cents (7.9 to 8.4) | reports/loss_intervals.json `rates.gap` 0.0816, 0.079, 0.0843, does not cross zero. Reproduce: `python src/loss_intervals.py` |
+| Bootstrap size | 1,000 resamples | reports/loss_intervals.json `resamples`, seed 2026 |
