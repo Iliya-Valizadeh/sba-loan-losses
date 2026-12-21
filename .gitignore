@@ -7,3 +7,4 @@ __pycache__/
 .venv-spark/
 data/delta/
 outputs_spark/_tmp/
+.tmp/
