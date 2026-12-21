@@ -2,7 +2,7 @@
 
 Every number in README.md and where it comes from. Re-run `python src/pipeline.py`, `python src/delta_store.py` and `python src/spark_pipeline.py` to reproduce.
 
-| Claim in README | Value | Source |
+| Claim | Value | Source |
 |---|---|---|
 | Loans in the cleaned table | 949,395 | outputs/checks.json `loans_total` |
 | Resolved loans approved 2010 to 2019 | 432,275 | outputs/checks.json `loans_scored_2010_2019` |
