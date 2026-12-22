@@ -5,3 +5,4 @@ pytest
 plotly
 deltalake
 pyarrow
+scikit-learn
