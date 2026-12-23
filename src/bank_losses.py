@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 from stress_test import FED, HORIZON, MEASURES, ROOT, Version, average_miss, fit_effects
-from stress_test import label, load_economy, path_of_times, quarter
+from stress_test import label, load_economy, path_of_level, path_of_times, quarter
 
 VERSIONS = [Version(m, lag) for m in MEASURES for lag in (0, 1, 2)]
 # The smallest average miss on the setup years, fixed before the test years were opened.
@@ -72,7 +72,7 @@ def projection(
     """
     if form == "line":
         effects = fit_effects(known, economy, CHOSEN)
-        return np.maximum(np.log(path_of_times(known, effects, economy, CHOSEN.lag, start, count)), 0)
+        return np.maximum(path_of_level(known, effects, economy, CHOSEN.lag, start, count), 0)
     seen = economy[economy.index <= start]
     held = economy.clip(lower=seen.min(), upper=seen.max(), axis=1)
     level = np.log(known.clip(lower=0.01))

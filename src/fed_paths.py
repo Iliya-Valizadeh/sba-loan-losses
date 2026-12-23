@@ -38,8 +38,25 @@ def bank_paths(rates: pd.Series, start: int) -> pd.DataFrame:
     return pd.DataFrame(out, index=range(start + 1, start + count + 1))
 
 
+def without_covid(rates: pd.Series, economy: pd.DataFrame, start: int) -> dict[str, object]:
+    """The severe path again, with the effects learned without 2020 Q2 to 2021 Q4."""
+    known = rates[rates.index <= start]
+    kept = known[~known.index.isin(range(st.quarter("2020 Q2"), st.quarter("2021 Q4") + 1))]
+    effects = st.fit_effects(kept, economy, bank.CHOSEN)
+    severe = pd.concat([economy, st.load_economy(f"{PATHS['severe']}_Domestic")])
+    path = st.path_of_level(known, effects, severe, bank.CHOSEN.lag, start, st.HORIZON)
+    return {
+        "effect_per_point": {k: round(float(v), 3) for k, v in effects.items()},
+        "severe_nine_quarter_loss_pct": round(float(np.maximum(path, 0).sum()) / 4, 2),
+    }
+
+
 def average_balance(book: pd.DataFrame, losses: pd.DataFrame, normal: st.Normal) -> float:
-    """Average amount owed over the nine quarters, in dollars, with payments made on time."""
+    """Average amount owed over the nine quarters, in dollars, with payments made on time.
+
+    A yearly rate of 7% stands in for each loan's own rate here. It only sets how fast the
+    balance falls over these nine quarters.
+    """
     alive, state = np.ones(len(book)), book[st.KEYS].copy()
     left = book["left_q"].to_numpy(float)
 
@@ -94,19 +111,16 @@ def loan_book(
 
 
 def default_cells() -> pd.DataFrame:
-    """Finished loans approved from 2010 to 2019, counted by length, size and sector."""
+    """Loans from 2010 to 2019 and how many were written off within three years."""
     files = sorted((ROOT / "data" / "raw").glob("*.csv"))
     quoted = "[" + ", ".join("'" + str(f).replace("\\", "/") + "'" for f in files) + "]"
     con = duckdb.connect()
     con.execute("SET memory_limit = '1200MB'; SET threads = 3")
-    for statement in (ROOT / "sql" / "mart.sql").read_text(encoding="utf-8").split(";")[:3]:
-        con.execute(statement.format(files=quoted))
-    out = con.execute("""
-        SELECT term_band, size_band, sector, COUNT(*) AS loans,
-               SUM((outcome = 'charged_off')::INT)::INT AS written_off
-        FROM resolved WHERE approval_year BETWEEN 2010 AND 2019
-        GROUP BY ALL ORDER BY ALL
-    """).df()
+    for name, first in (("mart.sql", 2), ("loan_years.sql", 1)):
+        text = (ROOT / "sql" / name).read_text(encoding="utf-8")
+        for statement in text.split(";")[:first]:
+            con.execute(statement.format(files=quoted))
+    out = con.execute((ROOT / "sql" / "early_losses.sql").read_text(encoding="utf-8")).df()
     con.close()
     return out
 
@@ -119,7 +133,10 @@ def fit_logit(cells: pd.DataFrame, steps: int = 25) -> pd.Series:
     beta = np.zeros(a.shape[1])
     for _ in range(steps):
         p = 1 / (1 + np.exp(-a @ beta))
-        beta += np.linalg.solve(a.T @ (a * (n * p * (1 - p))[:, None]), a.T @ (y - n * p))
+        step = np.linalg.solve(a.T @ (a * (n * p * (1 - p))[:, None]), a.T @ (y - n * p))
+        beta += step
+    if np.abs(step).max() > 1e-10:
+        raise ValueError("the write-off odds did not settle")
     return pd.Series(beta, index=x.columns)
 
 
@@ -162,6 +179,7 @@ def main() -> None:
     logit_cells = default_cells()
     logit = fit_logit(logit_cells)
     nine = paths.iloc[:st.HORIZON]
+    worst = rates.rolling(st.HORIZON).sum() / 4
     report = {
         "loan_file_test": {
             "windows": len(loan_test), "setup_miss_pct": st.average_miss(loan_setup),
@@ -182,6 +200,8 @@ def main() -> None:
             "nine_quarter_loss_pct": {k: round(float(nine[k].sum()) / 4, 2) for k in PATHS},
             "highest_yearly_rate_pct": {k: round(float(nine[k].max()), 2) for k in PATHS},
             "published_by_the_fed_pct": published.to_dict(),
+            "without_covid_quarters": without_covid(rates, economy, start),
+            "worst_nine_quarters": {"loss_pct": round(float(worst.max()), 2), "last": st.label(int(worst.idxmax()))},
             "real_2026_pct": {st.label(q): float(rates[q]) for q in range(start + 1, start + 4)},
             "loan_book": loan_book(cells, later, rates, paths, start),
         },

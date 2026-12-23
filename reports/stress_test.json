@@ -179,6 +179,17 @@
       "BMO Financial Corp": 8.9,
       "TD Group US": 10.9
     },
+    "without_covid_quarters": {
+      "effect_per_point": {
+        "jobless": 0.125,
+        "spread": 0.359
+      },
+      "severe_nine_quarter_loss_pct": 5.13
+    },
+    "worst_nine_quarters": {
+      "loss_pct": 4.36,
+      "last": "2010 Q4"
+    },
     "real_2026_pct": {
       "2026 Q1": 0.59,
       "2026 Q2": 0.58,
@@ -209,7 +220,7 @@
     }
   },
   "written_off_odds": {
-    "loans": 432275,
-    "over_10_years_against_up_to_7": 0.171
+    "loans": 476912,
+    "over_10_years_against_up_to_7": 0.11
   }
 }

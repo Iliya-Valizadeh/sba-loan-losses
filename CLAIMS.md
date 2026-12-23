@@ -80,3 +80,5 @@ Every number in README.md and where it comes from. Re-run `python src/pipeline.p
 | Loss on these loans in the first three quarters of 2026, real / baseline | $692 million / $479 million | reports/stress_test.json `real_first_three_quarters_m`, `first_three_quarters_m` |
 | Numbers redone in R | 45 | `Rscript r/recheck.R` in CI, outputs/numbers_to_recheck.csv |
 | Hadoop run, groups that match DuckDB | 97 of 97, rates within 0.0001 | outputs/hadoop_check.md (19 + 5 + 3 + 53 + 17), made by .github/workflows/hadoop.yml |
+| Worst nine quarters for business loans since 1985 | 4.4% | reports/stress_test.json `worst_nine_quarters` 4.36, ending 2010 Q4 |
+| Severe path with the effects learned without 2020 Q2 to 2021 Q4 | 5.1% | reports/stress_test.json `without_covid_quarters` 5.13 |

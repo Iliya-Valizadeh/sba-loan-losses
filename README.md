@@ -67,33 +67,33 @@ What a bank would still need: missed payments, the balance owed today, recoverie
 
 ## What would a bad recession do?
 
-Every year the largest US banks have to show what they would lose if the economy went down a path the Federal Reserve writes. That includes the US arms of RBC, TD and BMO. I ran the Fed's 2026 paths on business loans. In the severe one unemployment goes to 10%.
+The Federal Reserve writes a recession every year and works out what large banks would lose in it. In 2026 that included the US arms of RBC, TD and BMO. I ran the same paths on business loans. In the severe one unemployment goes to 10%.
 
-| Nine quarters from the end of 2025 | Baseline | Severe recession |
+| | Baseline | Severe recession |
 |---|---|---|
-| Business loans at all US banks, my model | 1.4% lost | 4.9% lost |
-| Business loans at the 32 banks tested, from the Fed | | 9.0% lost |
-| The 294,734 loans open in this repo | $1.6 billion lost | $5.2 billion lost |
-| Set aside for them under IFRS 9 | $1.4 billion | $2.8 billion |
-| Set aside for them under CECL | $9.5 billion | $13.8 billion |
+| Lost over nine quarters, business loans at all US banks, my model | 1.4% | 4.9% |
+| The same for the 32 banks tested, from the Fed's own models | | 9.0% |
+| Lost over nine quarters, the 294,734 loans open here at the end of 2025 | $1.6 billion | $5.2 billion |
+| To set aside at the end of 2025 under IFRS 9 if this path comes | $1.4 billion | $2.8 billion |
+| The same under CECL | $9.5 billion | $13.8 billion |
 
 ![Business loans written off at US banks since 1985 and on the two paths](outputs/chart_fed_paths.png)
 
-My number is about half of the Fed's. The Fed looks at each bank's own loans. My model only sees the total for all banks, so it cannot know which books are riskier.
+My number is about half of the Fed's. The worst nine quarters since 1985 cost US banks 4.4% of these loans, and a model that learns from that history lands close to it. The Fed's models go well past anything since 1985. I checked if Covid was hiding a stronger effect. Without those quarters I get 5.1%.
 
 ### Three versions failed first
 
-I wrote [the plan](docs/stress_test_plan.md) before computing anything and added each failure to it.
+I wrote [the plan](docs/stress_test_plan.md) before I ran the model and added each failure to it.
 
 1. The loan file could not teach it. Write-offs there are booked in batches that do not follow recessions. Adding unemployment made the nine-quarter forecast worse, 53.2% off against 49.1% without it.
 2. So I used the write-off rate of all US banks since 1985. The version that won on 1994 to 2004 multiplied losses as things got worse. Started in June 2007 it said banks would lose 195% of their loans. They lost 3.0%.
 3. I capped it and tried five loan types it had not seen. It still broke on commercial real estate.
 
-The version in the table adds to the loss instead of multiplying it, so it cannot run away like that. From 2007 to 2023 it was closer than assuming no change on all six loan types. That is not proof, because I picked it after seeing those years. Around Covid it was worse on five of the six.
+The version in the table adds to the bank loss rate instead of multiplying it, so it cannot run away like that. From 2007 to 2023 it was closer than assuming no change on all six loan types. That is not proof, because I picked it after seeing those years. Around Covid it was worse on five of the six.
 
 It also starts too low. The loans here lost $692 million in the first three quarters of 2026 and the baseline said $479 million.
 
-R redoes the bank model on every push and has to match 45 published numbers.
+R redoes the bank model and the odds of an early write-off on every push. All 45 numbers have to match Python.
 
 ## Three questions a bank reviewer would ask
 

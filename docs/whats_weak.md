@@ -15,10 +15,13 @@ The limits of the expected loss model, with the biggest one first.
 ## The stress test
 
 1. **The version in use has no clean test.** Three versions were locked and tested, and all three failed. The straight line was picked after that, on years I had already seen. The first honest test will be the years after 2026.
-2. **About half of the Fed's loss.** It gives 4.9% on the severe path and the Fed gives 9.0%. It learns from the total of all US banks and cannot see how risky one bank's loans are.
+2. **About half of the Fed's loss.** It gives 4.9% on the severe path and the Fed gives 9.0%. The worst nine quarters it learned from cost 4.4%, and a straight line does not go far past its own history.
 3. **Two measures of the economy.** Unemployment and the gap between BBB and government bond yields. House prices, rates and growth are left out. On home mortgages it was only a little better than assuming no change.
 4. **It is late in a crisis like Covid.** Unemployment jumped and support kept borrowers alive. The model expected losses that never came.
 5. **The loans here follow US banks one for one.** If bank losses go up four times, so do these. Small business loans with a guarantee may not move like that.
-6. **Loans do not change stage on the severe path.** A bank would move many healthy loans to lifetime losses, so the IFRS 9 number is probably too low.
-7. **Balances are estimated.** The file has none. They assume every payment was made on time.
-8. **The SAS program has not been run yet.** `sas/stress_test.sas` is written to redo the same numbers. Its log will be added once it has run.
+6. **Loans do not change stage on the severe path.** A bank would move many healthy loans to lifetime losses. If all of them moved, the IFRS 9 number would equal the CECL one, $13.8 billion. The truth is somewhere between.
+7. **Balances are estimated.** The file has none. They assume every payment was made on time, and a loan past its end date counts as zero.
+8. **One path at a time.** Both rules ask for a mix of futures with weights. These amounts show each path on its own, before the government guarantee.
+9. **After the path ends, losses drift back to their long run average.** That average includes 2008. It is why the CECL amount is high even on the baseline.
+10. **Bank rates are after money recovered.** The losses on the loans here are before it.
+11. **The SAS program has not been run yet.** `sas/stress_test.sas` is written to redo the same numbers. Its log will be added once it has run.

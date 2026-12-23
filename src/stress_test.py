@@ -139,17 +139,24 @@ def fit_effects(level: pd.Series, economy: pd.DataFrame, version: Version) -> pd
     return pd.Series(dtype=float)
 
 
-def path_of_times(
+def path_of_level(
     level: pd.Series, effects: pd.Series, economy: pd.DataFrame, lag: int, start: int, count: int
 ) -> np.ndarray:
-    """How bad each coming quarter is, as a multiple of a normal one."""
+    """The last four quarters' level, moved by how far the economy moves from there."""
     recent = np.arange(start - ANCHOR + 1, start + 1)
     ahead = np.arange(start + 1, start + count + 1)
     moved = np.zeros(count)
     for name, effect in effects.items():
         known = economy[name]
         moved += effect * (known.reindex(ahead - lag).to_numpy() - known.reindex(recent - lag).mean())
-    return np.exp(float(level.reindex(recent).mean()) + moved)
+    return float(level.reindex(recent).mean()) + moved
+
+
+def path_of_times(
+    level: pd.Series, effects: pd.Series, economy: pd.DataFrame, lag: int, start: int, count: int
+) -> np.ndarray:
+    """How bad each coming quarter is, as a multiple of a normal one. `level` is a log."""
+    return np.exp(path_of_level(level, effects, economy, lag, start, count))
 
 
 def project(book: pd.DataFrame, normal: Normal, multiple: np.ndarray) -> pd.DataFrame:
