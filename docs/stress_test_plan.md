@@ -155,3 +155,10 @@ same kind, and one very quiet quarter (2025 Q4) pulled the log average down. Wit
 nine-quarter loss goes from $1.6 to $1.8 billion on the baseline and from $5.2 to $5.9 billion on the severe
 path. I had already seen the real losses of early 2026 when I made this change, and it moves
 the baseline closer to them.
+
+## The public test
+
+Added 2026-12-22, before the Fed released its number for 2026 Q4. Each quarter the straight line forecasts
+the loss rate of the six loan types one quarter ahead. Two simple rules go next to it: the average of
+the last four quarters and the last quarter again. The score is the average distance from the first number
+the Fed releases, over the six types. A forecast is never changed after it is published.

@@ -63,7 +63,7 @@ So the two amounts in the table are probably too high. With this model I would t
 
 Unemployment did not help. Adding it made the setup years worse (48.0% away on average against 34.6%), so it is not in the model.
 
-What a bank would still need: missed payments, the balance owed today, recoveries and discounting. The public file has none of them. The full list is in [docs/whats_weak.md](docs/whats_weak.md). Code: `src/expected_loss.py` and `sql/loan_years.sql`.
+What a bank would still need: missed payments, the balance owed today, recoveries and discounting. The public file has none of them. The full list is in [docs/whats_weak.md](docs/whats_weak.md), and the equations are in [docs/methodology.md](docs/methodology.md). Code: `src/expected_loss.py` and `sql/loan_years.sql`.
 
 ## What would a bad recession do?
 
@@ -89,7 +89,7 @@ I wrote [the plan](docs/stress_test_plan.md) before I ran the model and added ea
 2. So I used the write-off rate of all US banks since 1985. The version that won on 1994 to 2004 multiplied losses as things got worse. Started in June 2007 it said banks would lose 195% of their loans. They lost 3.0%.
 3. I capped it and tried five loan types it had not seen. It still broke on commercial real estate.
 
-The version in the table adds to the bank loss rate instead of multiplying it, so it cannot run away like that. From 2007 to 2023 it was closer than assuming no change on all six loan types. That is not proof, because I picked it after seeing those years. Around Covid it was worse on five of the six.
+The version in the table adds to the bank loss rate instead of multiplying it, so it cannot run away like that. From 2007 to 2023 it was closer than assuming no change on all six loan types. That is not proof, because I picked it after seeing those years. So I put it to a public test. Its [forecast for the last quarter of 2026](reports/public_forecasts/README.md) went up on December 22, before the Fed released the real number. Around Covid it was worse on five of the six.
 
 It also starts too low. The loans here lost $692 million in the first three quarters of 2026 and the baseline said $541 million.
 
