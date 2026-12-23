@@ -1,0 +1,83 @@
+{
+  "published_utc": "2026-12-23T03:31+00:00",
+  "quarter": "2026 Q4",
+  "last_released_quarter": "2026 Q3",
+  "economy_used": {
+    "2025 Q3": {
+      "jobless": 4.3,
+      "spread": 1.0
+    },
+    "2025 Q4": {
+      "jobless": 4.5,
+      "spread": 1.0
+    },
+    "2026 Q1": {
+      "jobless": 4.333,
+      "spread": 1.045
+    },
+    "2026 Q2": {
+      "jobless": 4.267,
+      "spread": 0.999
+    },
+    "2026 Q3": {
+      "jobless": 4.133,
+      "spread": 1.001
+    }
+  },
+  "yearly_loss_rate_pct": {
+    "business loans": {
+      "model": 0.55,
+      "average_of_last_four": 0.57,
+      "last_quarter": 0.55,
+      "effects": {
+        "jobless": 0.0899,
+        "spread": 0.3647
+      }
+    },
+    "commercial real estate": {
+      "model": 0.08,
+      "average_of_last_four": 0.14,
+      "last_quarter": 0.12,
+      "effects": {
+        "jobless": 0.2526,
+        "spread": 0.2009
+      }
+    },
+    "leases": {
+      "model": 0.35,
+      "average_of_last_four": 0.36,
+      "last_quarter": 0.32,
+      "effects": {
+        "jobless": 0.0388,
+        "spread": 0.1997
+      }
+    },
+    "credit cards": {
+      "model": 3.77,
+      "average_of_last_four": 3.85,
+      "last_quarter": 3.64,
+      "effects": {
+        "jobless": 0.318,
+        "spread": 0.6906
+      }
+    },
+    "other consumer loans": {
+      "model": 1.24,
+      "average_of_last_four": 1.25,
+      "last_quarter": 1.35,
+      "effects": {
+        "jobless": 0.0235,
+        "spread": 0.4133
+      }
+    },
+    "home mortgages": {
+      "model": 0.0,
+      "average_of_last_four": 0.0,
+      "last_quarter": 0.0,
+      "effects": {
+        "jobless": 0.194,
+        "spread": 0.3315
+      }
+    }
+  }
+}

@@ -14,7 +14,7 @@ The limits of the expected loss model, with the biggest one first.
 
 ## The stress test
 
-1. **The version in use has no clean test.** Three versions were locked and tested, and all three failed. The straight line was picked after that, on years I had already seen. The first honest test will be the years after 2026.
+1. **The version in use has no clean test yet.** Three versions were locked and tested, and all three failed. The straight line was picked after that, on years I had already seen. Its first honest test is the [public forecast](../reports/public_forecasts/README.md) for the last quarter of 2026. That is one calm quarter, where all three rules say almost the same, so it will take many quarters or a recession to tell them apart.
 2. **About half of the Fed's loss.** It gives 4.9% on the severe path and the Fed gives 9.0%. The worst nine quarters it learned from cost 4.4%, and a straight line does not go far past its own history.
 3. **Two measures of the economy.** Unemployment and the gap between BBB and government bond yields. House prices, rates and growth are left out. On home mortgages it was only a little better than assuming no change.
 4. **It is late in a crisis like Covid.** Unemployment jumped and support kept borrowers alive. The model expected losses that never came.
