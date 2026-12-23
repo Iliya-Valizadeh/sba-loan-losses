@@ -93,7 +93,7 @@ The version in the table adds to the bank loss rate instead of multiplying it, s
 
 It also starts too low. The loans here lost $692 million in the first three quarters of 2026 and the baseline said $541 million.
 
-R redoes the bank model and the odds of an early write-off on every push. All 45 numbers have to match Python.
+R redoes the bank model and the odds of an early write-off on every push. All 45 numbers have to match Python. SAS redid the same 45 and every one matched (see `outputs/sas_check.md`).
 
 ## Three questions a bank reviewer would ask
 
