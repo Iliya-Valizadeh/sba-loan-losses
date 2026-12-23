@@ -92,3 +92,31 @@ quarter since 1985 ([CORBLACBS](https://fred.stlouisfed.org/series/CORBLACBS)). 
 
 What I expect: it beats both simple methods over the test windows, mostly because of 2008, and it is too
 high in Covid, when support kept borrowers alive.
+
+## The second test failed in the crisis, and a third one
+
+Added 2026-12-22, after the second test was scored and before the loan types below were
+downloaded.
+
+The winner on the setup years was unemployment and the spread together, one quarter late (34.1%
+average miss, against 65.8% for holding the last four quarters flat). On the test years it
+broke. Its average miss was 521.1%, against 63.0% for holding flat. For a start in June 2007
+it projected losses of 195% of all loans. The real number was 2.98%.
+
+The model works on the log of the loss rate. In 2008 the BBB spread went far past anything in
+its history, and a log model turns that into a multiple with no limit.
+
+The fix is one of two, picked on the same setup years with the same measures and lag:
+
+- Straight line: the effect is added to the loss rate instead of multiplying it. The rate
+  cannot go below zero.
+- Capped: the log model, but no measure may go past the highest or lowest value seen so far.
+
+Business loans can no longer give a clean test, because I have seen those years. So the fix is
+tested once, with nothing tuned, on five other loan types from the same Fed release: commercial
+real estate, leases, credit cards, other consumer loans and home mortgages. Each uses its own
+history only, with starts from June 2007 to June 2023 as before. Some of those rates
+are close to zero, so the miss is measured in points of the balance and not in percent.
+
+What I expect: it beats holding flat on commercial real estate and leases. It should be weak on home
+mortgages, because house prices are not in it.
