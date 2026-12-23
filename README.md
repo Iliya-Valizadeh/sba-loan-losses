@@ -4,6 +4,8 @@ I used the public record of US government backed small business loans (the SBA 7
 
 Then I built the number a bank has to report: how much to set aside for losses that have not happened yet, under IFRS 9 and under the US rule, CECL. I tested it on ten years it had never seen. [Here is what held up and what did not.](#how-much-should-a-bank-set-aside)
 
+Last, I ran the recession the Federal Reserve wrote for its 2026 bank stress test on it. [The severe path takes the losses from $1.6 billion to $5.2 billion.](#what-would-a-bad-recession-do)
+
 Interactive page with a state map: https://iliya-valizadeh.github.io/sba-loan-losses/
 
 Tableau Public version: https://public.tableau.com/views/SmallBusinessLoanLosses/Dashboard1
@@ -62,6 +64,36 @@ So the two amounts in the table are probably too high. With this model I would t
 Unemployment did not help. Adding it made the setup years worse (48.0% away on average against 34.6%), so it is not in the model.
 
 What a bank would still need: missed payments, the balance owed today, recoveries and discounting. The public file has none of them. The full list is in [docs/whats_weak.md](docs/whats_weak.md). Code: `src/expected_loss.py` and `sql/loan_years.sql`.
+
+## What would a bad recession do?
+
+Every year the largest US banks have to show what they would lose if the economy went down a path the Federal Reserve writes. That includes the US arms of RBC, TD and BMO. I ran the Fed's 2026 paths on business loans. In the severe one unemployment goes to 10%.
+
+| Nine quarters from the end of 2025 | Baseline | Severe recession |
+|---|---|---|
+| Business loans at all US banks, my model | 1.4% lost | 4.9% lost |
+| Business loans at the 32 banks tested, from the Fed | | 9.0% lost |
+| The 294,734 loans open in this repo | $1.6 billion lost | $5.2 billion lost |
+| Set aside for them under IFRS 9 | $1.4 billion | $2.8 billion |
+| Set aside for them under CECL | $9.5 billion | $13.8 billion |
+
+![Business loans written off at US banks since 1985 and on the two paths](outputs/chart_fed_paths.png)
+
+My number is about half of the Fed's. The Fed looks at each bank's own loans. My model only sees the total for all banks, so it cannot know which books are riskier.
+
+### Three versions failed first
+
+I wrote [the plan](docs/stress_test_plan.md) before computing anything and added each failure to it.
+
+1. The loan file could not teach it. Write-offs there are booked in batches that do not follow recessions. Adding unemployment made the nine-quarter forecast worse, 53.2% off against 49.1% without it.
+2. So I used the write-off rate of all US banks since 1985. The version that won on 1994 to 2004 multiplied losses as things got worse. Started in June 2007 it said banks would lose 195% of their loans. They lost 3.0%.
+3. I capped it and tried five loan types it had not seen. It still broke on commercial real estate.
+
+The version in the table adds to the loss instead of multiplying it, so it cannot run away like that. From 2007 to 2023 it was closer than assuming no change on all six loan types. That is not proof, because I picked it after seeing those years. Around Covid it was worse on five of the six.
+
+It also starts too low. The loans here lost $692 million in the first three quarters of 2026 and the baseline said $479 million.
+
+R redoes the bank model on every push and has to match 45 published numbers.
 
 ## Three questions a bank reviewer would ask
 

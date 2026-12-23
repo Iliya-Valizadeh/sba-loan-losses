@@ -130,14 +130,15 @@ def draw(rates: pd.Series, paths: pd.DataFrame, start: int) -> None:
     for name, color, text in (("severe", "#b3261e", "Severe path"), ("baseline", "#2a6f97", "Baseline")):
         line = pd.concat([shown.iloc[-1:], paths[name].iloc[:st.HORIZON]])
         ax.plot(line.index / 4, line, color=color, lw=2.2)
-        peak = line.iloc[1:].idxmax()
-        ax.annotate(f"{text}\n{line.max():.1f}%", (peak / 4, line.max()), xytext=(0, 7),
-                    textcoords="offset points", color=color, ha="center", fontsize=10, fontweight="bold")
+        ax.annotate(f"{text}\n{line.max():.1f}% at the peak", (line.index[-1] / 4, line.iloc[-1]),
+                    xytext=(7, 0), textcoords="offset points", color=color, va="center",
+                    fontsize=10, fontweight="bold")
     ax.set_title("US business loans written off each year, and the Fed's two paths for 2026 to 2028",
                  loc="left", fontsize=12, fontweight="bold")
     ax.set_ylabel("percent of balances")
-    ax.set_ylim(0, 3.6)
-    ax.set_xlim(1985, 2030)
+    ax.set_ylim(0, 3.1)
+    ax.set_xlim(1985, 2036)
+    ax.set_xticks(range(1985, 2030, 5))
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(axis="y", color="#e5e7eb")
     fig.tight_layout()

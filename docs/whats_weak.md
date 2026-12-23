@@ -11,3 +11,14 @@ The limits of the expected loss model, with the biggest one first.
 7. **Write-off dates are bookkeeping dates.** A loan can stop paying long before it is written off, so the model learns when the loss was booked and not when the trouble started.
 8. **US small business loans with a guarantee.** I looked for a public file of Canadian business loans with outcomes and found none. The method carries over, the numbers do not.
 9. **The ranking is by group.** Loans of the same age, length, size and sector share one score. The file has no credit score or income.
+
+## The stress test
+
+1. **The version in use has no clean test.** Two versions were locked and tested, and both failed. The straight line was picked after that, on years I had already seen. The first honest test will be the years after 2026.
+2. **About half of the Fed's loss.** It gives 4.9% on the severe path and the Fed gives 9.0%. It learns from the total of all US banks and cannot see how risky one bank's loans are.
+3. **Two measures of the economy.** Unemployment and the gap between BBB and government bond yields. House prices, rates and growth are left out. On home mortgages it was only a little better than assuming no change.
+4. **It is late in a crisis like Covid.** Unemployment jumped and support kept borrowers alive. The model expected losses that never came.
+5. **The loans here follow US banks one for one.** If bank losses go up four times, so do these. Small business loans with a guarantee may not move like that.
+6. **Loans do not change stage on the severe path.** A bank would move many healthy loans to lifetime losses, so the IFRS 9 number is probably too low.
+7. **Balances are estimated.** The file has none. They assume every payment was made on time.
+8. **The SAS program has not been run yet.** `sas/stress_test.sas` is written to redo the same numbers. Its log will be added once it has run.

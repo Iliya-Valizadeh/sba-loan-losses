@@ -80,6 +80,11 @@ def load_to_delta(spark, files: list[str], delta_path: Path) -> int:  # type: ig
 def summaries(spark, delta_path: Path, lo: int = 2010, hi: int = 2019) -> dict:  # type: ignore[no-untyped-def]
     spark.read.format("delta").load(delta_path.as_posix()).createOrReplaceTempView("delta_loans")
     spark.sql("SELECT * FROM delta_loans WHERE outcome IN ('paid_in_full','charged_off')").createOrReplaceTempView("resolved")
+    return summarise(spark, lo, hi)
+
+
+def summarise(spark, lo: int = 2010, hi: int = 2019) -> dict:  # type: ignore[no-untyped-def]
+    """The five summaries from a view called resolved."""
     out = {}
     for name, col in GROUPS.items():
         a, b = (2010, 2026) if name == "by_year" else (lo, hi)
