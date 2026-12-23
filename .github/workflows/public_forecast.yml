@@ -1,0 +1,39 @@
+name: Public forecast
+
+# The Fed releases loan losses about 60 days after each quarter ends. This scores the last
+# forecast and publishes the next one, with a second try a week or so later.
+
+on:
+  schedule:
+    - cron: "23 14 25 2,5,8,11 *"
+    - cron: "23 14 5 3,6,9,12 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: public-forecast
+  cancel-in-progress: false
+
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pandas pyarrow
+      - run: python src/public_forecast.py
+      - name: Commit anything new
+        run: |
+          git add reports/public_forecasts
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Public loan loss forecast $(date -u +%Y-%m-%d)"
+          git push
