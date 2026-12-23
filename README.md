@@ -2,6 +2,8 @@
 
 I used the public record of US government backed small business loans (the SBA 7(a) program) to find where lenders lose money. A bank or a risk team could use the same answer to decide which loans need a closer look.
 
+Then I built the number a bank has to report: how much to set aside for losses that have not happened yet, under IFRS 9 and under the US rule, CECL. I tested it on ten years it had never seen. [Here is what held up and what did not.](#how-much-should-a-bank-set-aside)
+
 Interactive page with a state map: https://iliya-valizadeh.github.io/sba-loan-losses/
 
 Tableau Public version: https://public.tableau.com/views/SmallBusinessLoanLosses/Dashboard1
@@ -24,9 +26,42 @@ The full tables are in the `outputs` folder, one file per view: sector, size, le
 
 - Young loans are left out of the main view. A loan approved in 2023 has not had time to go wrong yet, so its loss rate looks different for reasons unrelated to risk. The year file shows them, but the main numbers use 2010 to 2019 only.
 - Loans still open or cancelled are not counted. About 46,700 loans from 2010 to 2019 are still open, and I did not guess how they will end. If every one of them ended fine, the overall rate would fall from 3.6 to 3.0 cents, so 3.6 is the higher end.
-- There is no prediction model. This describes what happened, not a score for a new loan.
+- Everything above describes what happened. The only forecast is the one in the next section, and it covers the whole book. It is not a score for a new loan.
 - Losses are before any money recovered afterwards. The data gives the amount charged off, not what was later collected.
 - The page linked above is a static summary. It does not predict which new loan will fail.
+
+## How much should a bank set aside?
+
+Banks put money aside for loans that will go bad later. IFRS 9 is the rule Canadian banks follow. It asks for one year of expected loss on a healthy loan, and the loss over the whole life of a loan once its risk has clearly gone up. CECL is the US rule. It asks for the whole life of every loan.
+
+I built both on 1,413,544 loans from 2000 to September 2026, so the 2008 crisis is in the data. These are the loans still open on September 30, 2026, $170.4 billion when they were approved:
+
+| Rule | Set aside | Share of the approved amount |
+|---|---|---|
+| IFRS 9 | $1.5 billion | 0.87% |
+| CECL | $9.1 billion | 5.32% |
+
+Same loans and same model, and the US rule asks for about six times more.
+
+- The clearest warning sign is a loan that is still open after its end date. In a normal year 13.4% of those were written off within 12 months, against 1.8% of the others. That is how a loan moves to the higher stage here (6,096 of 296,406 loans).
+- The numbers mix three futures. Half the weight is on things going on as they are, 20% on a good stretch and 30% on 2008 to 2010 happening again. On its own the crisis case takes the IFRS 9 amount to $2.2 billion.
+
+### Does it work? Half of it does
+
+I set the model up on 2008 to 2015. Then I scored 2016 to 2025 once and changed nothing after.
+
+![Real loss each year against the model and against last year's rate](outputs/chart_expected_loss.png)
+
+- It knows which loans are risky. In each of the ten test years, a loan that was written off had a higher score than one that was not 73% to 81% of the time.
+- It sets aside too much. The one-year forecast was 48.9% away from the real loss on average. Just repeating last year's loss rate was closer, at 33.6%. Over the ten years the model expected $10.1 billion and the real loss was $7.0 billion.
+- Lifetime losses have the same problem, only bigger. For the books of 2016 to 2021 it expected about twice what was lost by September 2026.
+- The model learned from the crisis years, and every test year turned out milder than it expected.
+
+So the two amounts in the table are probably too high. With this model I would trust the order of the loans and take the level from recent years.
+
+Unemployment did not help. Adding it made the setup years worse (48.0% away on average against 34.6%), so it is not in the model.
+
+What a bank would still need: missed payments, the balance owed today, recoveries and discounting. The public file has none of them. The full list is in [docs/whats_weak.md](docs/whats_weak.md). Code: `src/expected_loss.py` and `sql/loan_years.sql`.
 
 ## Three questions a bank reviewer would ask
 
@@ -79,7 +114,8 @@ The guarantee covers less of small and short loans (54 percent under $50,000, 67
 4. `src/dashboard.py` turns the summary files into one web page, `docs/index.html`, with Plotly.
 5. Small tests check the loss rates, the open-loan bounds and the lender share on made up files where I know the right answer.
 6. `src/delta_store.py` saves the cleaned loans as a Delta Lake table split by approval year, reads it back, and rebuilds the five summaries from that copy. Every group matches the DuckDB result exactly (949,395 loans, 17 files, see `outputs/delta_check.md`). It uses the delta-rs library, so it needs no Java.
-7. `src/spark_pipeline.py` rebuilds the same five summaries with PySpark 3.5 in local mode. It reads the raw files into Spark, runs the same `sql/mart.sql` rules with Spark SQL and compares each group with DuckDB. All 949,395 loans and every loan count match. Rates differ by at most 0.0001, the last rounded digit (see `outputs/spark_check.md`). It needs Java 17 and runs on one laptop, not a cluster.
+7. `src/expected_loss.py` follows every loan year by year from 2003, fits two logistic models (written off, paid off) on finished years only, and adds up the expected loss for one year and for life.
+8. `src/spark_pipeline.py` rebuilds the same five summaries with PySpark 3.5 in local mode. It reads the raw files into Spark, runs the same `sql/mart.sql` rules with Spark SQL and compares each group with DuckDB. All 949,395 loans and every loan count match. Rates differ by at most 0.0001, the last rounded digit (see `outputs/spark_check.md`). It needs Java 17 and runs on one laptop, not a cluster.
 
 Run it:
 
@@ -89,12 +125,13 @@ python -m venv .venv
 .venv\Scripts\python src\pipeline.py
 .venv\Scripts\python src\dashboard.py
 .venv\Scripts\python src\delta_store.py
+.venv\Scripts\python src\expected_loss.py --test
 .venv\Scripts\python -m pytest
 ```
 
 The Spark check runs in its own environment with Java 17 installed: `pip install pyspark==3.5.3 pandas duckdb pytest`, then `python src\spark_pipeline.py`.
 
-Data: the SBA 7(a) loan files for fiscal years 2010 to 2019 and 2020 to now, as of September 30, 2026, from [data.sba.gov](https://data.sba.gov/dataset/7a-504-foia). They are public domain.
+Data: the SBA 7(a) loan files for fiscal years 2010 to 2019 and 2020 to now, as of September 30, 2026, from [data.sba.gov](https://data.sba.gov/dataset/7a-504-foia). They are public domain. The expected loss model also needs the file for 2000 to 2009 in `data/raw/fy2000s` and the US unemployment rate from [FRED](https://fred.stlouisfed.org/series/UNRATE) saved as `data/raw/macro/unrate.csv`.
 
 ## About me
 

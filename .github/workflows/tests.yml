@@ -12,5 +12,5 @@ jobs:
         with:
           python-version: "3.11"
       # PySpark is left out on purpose: the Spark test skips without it.
-      - run: pip install duckdb pandas matplotlib plotly pytest deltalake pyarrow
+      - run: pip install duckdb pandas matplotlib plotly pytest deltalake pyarrow scikit-learn
       - run: python -m pytest -q
