@@ -62,6 +62,7 @@ Three earlier versions failed. [The plan](stress_test_plan.md) has each one with
 ## 3. How it is checked
 
 - R refits the bank model and the write-off odds on every push and compares 45 numbers.
+- SAS did the same once by hand on December 22, 2026. All 45 numbers match.
 - Spark on Hadoop recounts the loans and losses, and all 97 groups match DuckDB.
 - [Public forecasts](../reports/public_forecasts/README.md) go out before the Fed releases each quarter.
 - Nobody else has reviewed the models. A bank would need that before using them.

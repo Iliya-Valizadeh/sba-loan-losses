@@ -24,4 +24,4 @@ The limits of the expected loss model, with the biggest one first.
 8. **One path at a time.** Both rules ask for a mix of futures with weights. These amounts show each path on its own, before the government guarantee.
 9. **After the path ends, losses drift back to their long run average.** That average includes 2008. It is why the CECL amount is high even on the baseline.
 10. **Bank rates are after money recovered.** The losses on the loans here are before it.
-11. **The SAS program has not been run yet.** `sas/stress_test.sas` is written to redo the same numbers. Its log will be added once it has run.
+11. **The SAS check is run by hand.** All 45 numbers matched on December 22, 2026, but nothing reruns it when the code changes. R does that on every push.
