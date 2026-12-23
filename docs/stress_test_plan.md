@@ -141,7 +141,7 @@ Average miss in points of the balance over the 33 test starts:
 
 The last column is not a clean test. I ran the straight line on these years only after the capped
 form had failed on them, and it had lost on the setup years. It beats holding flat on all six
-types, but mostly by getting closer in 2008. Around Covid it was worse than holding flat on five of the six.
+types, mostly by getting closer in 2008 (on business loans that part is a tie). Around Covid it was worse than holding flat on five of the six.
 
 The straight line is what I use for the Fed's paths, for a reason that does not depend on that column:
 it cannot run away, because each extra point of spread adds the same amount of loss. It has no clean
