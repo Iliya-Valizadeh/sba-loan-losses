@@ -12,9 +12,13 @@ import json
 from pathlib import Path
 
 import duckdb
+import matplotlib
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 FIRST_YEAR = 2003          # first reporting date used for training
@@ -49,12 +53,14 @@ CELLS = """
            LEAST(GREATEST(CEIL((term_months - age_months) / 12), 0), 26)::INT AS years_left,
            COUNT(*) AS loans, SUM(amount) AS amount, SUM(lost) AS lost, SUM(paid) AS paid,
            SUM(amount * lost) AS amount_lost, SUM(loss) AS loss
-    FROM loan_years GROUP BY ALL
+    FROM loan_years GROUP BY ALL ORDER BY ALL
 """
 
 
-def load_cells(files: list[Path], database: str = ":memory:") -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Loan-year counts by group, and the loss each year's book went on to have."""
+def load_cells(
+    files: list[Path], database: str = ":memory:"
+) -> tuple[pd.DataFrame, pd.DataFrame, int]:
+    """Loan-year counts by group, the loss each book went on to have, and the loan count."""
     con = duckdb.connect(database)
     con.execute("SET memory_limit = '1200MB'; SET threads = 3")
     quoted = "[" + ", ".join("'" + str(f).replace("\\", "/") + "'" for f in files) + "]"
@@ -71,8 +77,9 @@ def load_cells(files: list[Path], database: str = ":memory:") -> tuple[pd.DataFr
         WHERE l.start_date <= MAKE_DATE(y, 9, 30) AND l.end_date > MAKE_DATE(y, 9, 30)
           AND l.loss_date = l.end_date
         GROUP BY ALL""").df()
+    loans = con.execute("SELECT COUNT(*) FROM ecl_loans").fetchone()[0]
     con.close()
-    return cells, later
+    return cells, later, loans
 
 
 def load_unemployment(path: Path) -> pd.Series:
@@ -300,13 +307,40 @@ def past_end_date(cells: pd.DataFrame) -> dict[str, float]:
     return {"past_end_date_pct": round(float(rate[1]), 1), "others_pct": round(float(rate[0]), 1)}
 
 
+def chart(table: pd.DataFrame, path: Path) -> None:
+    """Real loss each year against the model and against repeating last year's rate."""
+    fig, ax = plt.subplots(figsize=(9, 4.6))
+    years = table["report_year"] + 1
+    lines = [("last_rate_m", "Repeat last year's rate", "#9a9a9a", "--", 1.8),
+             ("cycle_m", "Model", "#257de0", "-", 2.2),
+             ("actual_m", "Real loss", "#1b1b1b", "-", 2.6)]
+    for column, label, colour, style, width in lines:
+        ax.plot(years, table[column] / 1e3, color=colour, ls=style, lw=width, label=label)
+    split = TEST_YEARS.start + 0.5
+    ax.axvline(split, color="#c8c8c8", lw=1)
+    top = ax.get_ylim()[1]
+    ax.text(split - 0.15, top, "setup years", ha="right", va="top", fontsize=9, color="#666")
+    ax.text(split + 0.15, top, "years it never saw", ha="left", va="top", fontsize=9, color="#666")
+    ax.set_ylim(0, top * 1.02)
+    ax.set_ylabel("Written off in the year to September, $ billion", fontsize=9)
+    ax.set_title("After 2016 the model sets aside too much, because it remembers 2008",
+                 loc="left", fontsize=12)
+    ax.set_xticks(range(int(years.min()), int(years.max()) + 1, 2))
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(axis="y", color="#ececec")
+    ax.legend(frameon=False, fontsize=9, loc="upper right", bbox_to_anchor=(1, 0.93))
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--test", action="store_true", help="also score the test years")
     args = parser.parse_args()
     raw = ROOT / "data" / "raw"
     files = sorted(raw.glob("*.csv")) + sorted((raw / "fy2000s").glob("*.csv"))
-    cells, later = load_cells(files)
+    cells, later, loans = load_cells(files)
     jobless = load_unemployment(raw / "macro" / "unrate.csv")
     tuned = one_year_test(cells, jobless, TUNE_YEARS, with_macro=True)
     print(tuned.round(2).to_string(), "\n", errors(tuned))
@@ -319,7 +353,7 @@ def main() -> None:
     print(life.round(1).to_string())
     test_life = life[life["report_year"] >= TEST_YEARS.start]
     result = {
-        "loans_read": int(cells[cells["report_year"] == LAST_YEAR]["loans"].sum()),
+        "loans_read": loans,
         "loan_years": int(cells["loans"].sum()),
         "tuning_years": [TUNE_YEARS.start, TUNE_YEARS.stop - 1],
         "test_years": [TEST_YEARS.start, TEST_YEARS.stop - 1],
@@ -336,6 +370,7 @@ def main() -> None:
     out = ROOT / "outputs"
     both.round(4).to_csv(out / "ecl_one_year.csv", index=False)
     life.round(2).to_csv(out / "ecl_lifetime.csv", index=False)
+    chart(both, out / "chart_expected_loss.png")
     (ROOT / "reports" / "expected_loss.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))
 

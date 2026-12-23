@@ -1,6 +1,6 @@
 # Claims
 
-Every number in README.md and where it comes from. Re-run `python src/pipeline.py`, `python src/delta_store.py` and `python src/spark_pipeline.py` to reproduce.
+Every number in README.md and where it comes from. Re-run `python src/pipeline.py`, `python src/expected_loss.py --test`, `python src/delta_store.py` and `python src/spark_pipeline.py` to reproduce.
 
 | Claim | Value | Source |
 |---|---|---|
@@ -50,3 +50,19 @@ Every number in README.md and where it comes from. Re-run `python src/pipeline.p
 | 95% interval, over 10 years | 1.2 to 1.4 cents | reports/loss_intervals.json `rates.long` 0.0121, 0.0139. Reproduce: `python src/loss_intervals.py` |
 | Short minus long gap, with 95% interval | 8.2 cents (7.9 to 8.4) | reports/loss_intervals.json `rates.gap` 0.0816, 0.079, 0.0843, does not cross zero. Reproduce: `python src/loss_intervals.py` |
 | Bootstrap size | 1,000 resamples | reports/loss_intervals.json `resamples`, seed 2026 |
+| Loans in the expected loss model | 1,413,544 | reports/expected_loss.json `loans_read` |
+| Open book on September 30, 2026 | $170.4 billion, 296,406 loans | reports/expected_loss.json `today.approved_bn`, `today.loans` |
+| IFRS 9 amount | $1.5 billion, 0.87% | reports/expected_loss.json `today.ifrs9_allowance_m` 1,486, `today.ifrs9_pct_of_approved` |
+| CECL amount | $9.1 billion, 5.32% | reports/expected_loss.json `today.cecl_allowance_m` 9,068, `today.cecl_pct_of_approved` |
+| CECL over IFRS 9 | about six times | 9,068 / 1,486 (6.1) |
+| Written off within 12 months, past the end date / others | 13.4% / 1.8% | reports/expected_loss.json `past_end_date`, all reporting dates from 2003 to 2025 |
+| Loans in the higher stage | 6,096 | reports/expected_loss.json `today.stages.stage_2.loans` |
+| Scenario weights | 50%, 20%, 30% | reports/expected_loss.json `today.scenarios.*.weight` (my assumption) |
+| IFRS 9 amount in the crisis case alone | $2.2 billion | reports/expected_loss.json `today.scenarios.worse.ifrs9_m` 2,249 |
+| Ranking in the test years | 73% to 81% | reports/expected_loss.json `auc_test_range` 0.728, 0.808, by group of loans |
+| Average miss of the one-year forecast, 2016 to 2025 | 48.9% | reports/expected_loss.json `average_miss_pct.test.cycle` |
+| Average miss when repeating last year's rate | 33.6% | reports/expected_loss.json `average_miss_pct.test.last_rate` |
+| Ten test years, expected / real | $10.1 / $7.0 billion | reports/expected_loss.json `ten_test_years_total_m` 10,136, 6,957 |
+| Every test year milder than expected | 10 of 10 | outputs/ecl_one_year.csv, `cycle_m` above `actual_m` from 2016 to 2025 |
+| Lifetime loss, books of 2016 to 2021 | about twice the real loss | reports/expected_loss.json `lifetime_average_miss_pct` 101.0 |
+| Average miss in the setup years, with / without unemployment | 48.0% / 34.6% | reports/expected_loss.json `average_miss_pct.tuning` macro, plain |

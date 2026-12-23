@@ -1,0 +1,101 @@
+{
+  "loans_read": 1413544,
+  "loan_years": 6714936,
+  "tuning_years": [
+    2008,
+    2015
+  ],
+  "test_years": [
+    2016,
+    2025
+  ],
+  "cycle_power": 0.5,
+  "average_miss_pct": {
+    "tuning": {
+      "last_rate": 37.6,
+      "average_rate": 41.0,
+      "plain": 34.6,
+      "cycle": 28.5,
+      "macro": 48.0
+    },
+    "test": {
+      "last_rate": 33.6,
+      "average_rate": 136.2,
+      "plain": 96.5,
+      "cycle": 48.9
+    }
+  },
+  "ten_test_years_total_m": {
+    "actual": 6957,
+    "last_rate": 8486,
+    "average_rate": 15744,
+    "plain": 13067,
+    "cycle": 10136
+  },
+  "auc_test_range": [
+    0.728,
+    0.808
+  ],
+  "lifetime_average_miss_pct": 101.0,
+  "past_end_date": {
+    "past_end_date_pct": 13.4,
+    "others_pct": 1.8
+  },
+  "today": {
+    "reporting_date": "2026-09-30",
+    "approved_bn": 170.4,
+    "loans": 296406,
+    "scenarios": {
+      "base": {
+        "weight": 0.5,
+        "cycle": [
+          0.78,
+          0.85,
+          0.93
+        ],
+        "twelve_month_m": 1023,
+        "lifetime_m": 8570,
+        "ifrs9_m": 1324
+      },
+      "better": {
+        "weight": 0.2,
+        "cycle": [
+          0.37,
+          0.36,
+          0.46
+        ],
+        "twelve_month_m": 487,
+        "lifetime_m": 7035,
+        "ifrs9_m": 746
+      },
+      "worse": {
+        "weight": 0.3,
+        "cycle": [
+          1.42,
+          2.2,
+          1.32
+        ],
+        "twelve_month_m": 1880,
+        "lifetime_m": 11253,
+        "ifrs9_m": 2249
+      }
+    },
+    "stages": {
+      "stage_1": {
+        "loans": 290310,
+        "amount_bn": 167.4,
+        "allowance_m": 1062
+      },
+      "stage_2": {
+        "loans": 6096,
+        "amount_bn": 3.0,
+        "allowance_m": 424
+      }
+    },
+    "ifrs9_allowance_m": 1486,
+    "cecl_allowance_m": 9068,
+    "twelve_month_all_m": 1173,
+    "ifrs9_pct_of_approved": 0.87,
+    "cecl_pct_of_approved": 5.32
+  }
+}
