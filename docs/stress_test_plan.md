@@ -120,3 +120,29 @@ are close to zero, so the miss is measured in points of the balance and not in p
 
 What I expect: it beats holding flat on commercial real estate and leases. It should be weak on home
 mortgages, because house prices are not in it.
+
+## The third test failed too, and what is used in the end
+
+Added 2026-12-22, after the third test was scored.
+
+On the setup years the capped form missed by 30.7% and the straight line by 42.7%, so the capped
+form was locked and run once on the five other loan types. It failed. The cap does nothing when the
+history is short or calm, and on commercial real estate it still projected losses above 100%.
+Average miss in points of the balance over the 33 test starts:
+
+| Loan type | Held flat | Capped (locked) | Straight line (looked at after) |
+|---|---|---|---|
+| Commercial real estate | 0.97 | 59.54 | 0.75 |
+| Leases | 0.51 | 0.55 | 0.37 |
+| Credit cards | 3.34 | 3.12 | 3.24 |
+| Other consumer loans | 0.93 | 0.82 | 0.72 |
+| Home mortgages | 0.86 | 1.05 | 0.78 |
+| Business loans, years already seen | 0.86 | 2.25 | 0.79 |
+
+The last column is not a clean test. I ran the straight line on these years only after the capped
+form had failed on them, and it had lost on the setup years. It beats holding flat on all six
+types, but mostly by getting closer in 2008. Around Covid it was worse than holding flat on five of the six.
+
+The straight line is what I use for the Fed's paths, for a reason that does not depend on that column:
+it cannot run away, because each extra point of spread adds the same amount of loss. It has no clean
+test yet. The first one will be the years after 2026.
