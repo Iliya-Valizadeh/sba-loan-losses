@@ -1,6 +1,6 @@
 # Claims
 
-Every number in README.md and where it comes from. Re-run `python src/pipeline.py`, `python src/expected_loss.py --test`, `python src/delta_store.py` and `python src/spark_pipeline.py` to reproduce.
+Every number in README.md and where it comes from. Re-run `python src/pipeline.py`, `python src/expected_loss.py --test`, `python src/delta_store.py`, `python src/fed_paths.py` and `python src/spark_pipeline.py` to reproduce.
 
 | Claim | Value | Source |
 |---|---|---|
@@ -66,3 +66,19 @@ Every number in README.md and where it comes from. Re-run `python src/pipeline.p
 | Every test year milder than expected | 10 of 10 | outputs/ecl_one_year.csv, `cycle_m` above `actual_m` from 2016 to 2025 |
 | Lifetime loss, books of 2016 to 2021 | about twice the real loss | reports/expected_loss.json `lifetime_average_miss_pct` 101.0 |
 | Average miss in the setup years, with / without unemployment | 48.0% / 34.6% | reports/expected_loss.json `average_miss_pct.tuning` macro, plain |
+| Stress test: business loans at US banks over nine quarters, baseline / severe | 1.4% / 4.9% | reports/stress_test.json `fed_2026.nine_quarter_loss_pct` 1.44, 4.89 |
+| Business loan losses the Fed published for 32 banks, severe path | 9.0% | data/fed/dfast_2026_business_loans.csv, from the Fed's 2026 stress test results |
+| Unemployment on the severe path | 10% | data/fed/2026_Final_Supervisory_Severely_Adverse_Domestic.csv, highest value |
+| Loans open at the end of 2025 | 294,734 | reports/stress_test.json `fed_2026.loan_book.loans` |
+| Their nine-quarter loss, baseline / severe | $1.8 billion / $5.9 billion | reports/stress_test.json `nine_quarter_loss_m` 1,839, 5,866 |
+| Set aside under IFRS 9, baseline / severe | $1.4 billion / $3.1 billion | reports/stress_test.json `ifrs9_m` 1,448, 3,055 |
+| Set aside under CECL, baseline / severe | $9.9 billion / $14.6 billion | reports/stress_test.json `cecl_m` 9,896, 14,628 |
+| Loan file test, with unemployment / without | 53.2% / 49.1% average miss over 16 starts | reports/stress_test.json `loan_file_test.test_miss_pct` |
+| Second version started in June 2007, forecast / real | 195% / 3.0% | `python src/bank_losses.py --test`, row 2007 Q2 (195.37, 2.98) |
+| Straight line against no change, six loan types, 33 starts | closer on 6 of 6 | reports/stress_test.json `fixed_forms.test_miss_points` |
+| The same around Covid | worse on 5 of 6 | reports/stress_test.json `fixed_forms.covid_miss_points` |
+| Loss on these loans in the first three quarters of 2026, real / baseline | $692 million / $541 million | reports/stress_test.json `real_first_three_quarters_m`, `first_three_quarters_m` |
+| Numbers redone in R | 45 | `Rscript r/recheck.R` in CI, outputs/numbers_to_recheck.csv |
+| Hadoop run, groups that match DuckDB | 97 of 97, rates within 0.0001 | outputs/hadoop_check.md (19 + 5 + 3 + 53 + 17), made by .github/workflows/hadoop.yml |
+| Worst nine quarters for business loans since 1985 | 4.4% | reports/stress_test.json `worst_nine_quarters` 4.36, ending 2010 Q4 |
+| Severe path with the effects learned without 2020 Q2 to 2021 Q4 | 5.1% | reports/stress_test.json `without_covid_quarters` 5.13 |

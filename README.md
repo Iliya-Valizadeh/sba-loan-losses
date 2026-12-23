@@ -4,6 +4,8 @@ I used the public record of US government backed small business loans (the SBA 7
 
 Then I built the number a bank has to report: how much to set aside for losses that have not happened yet, under IFRS 9 and under the US rule, CECL. I tested it on ten years it had never seen. [Here is what held up and what did not.](#how-much-should-a-bank-set-aside)
 
+Last, I ran the recession the Federal Reserve wrote for its 2026 bank stress test on it. [The severe path takes the losses from $1.8 billion to $5.9 billion.](#what-would-a-bad-recession-do)
+
 Interactive page with a state map: https://iliya-valizadeh.github.io/sba-loan-losses/
 
 Tableau Public version: https://public.tableau.com/views/SmallBusinessLoanLosses/Dashboard1
@@ -63,6 +65,36 @@ Unemployment did not help. Adding it made the setup years worse (48.0% away on a
 
 What a bank would still need: missed payments, the balance owed today, recoveries and discounting. The public file has none of them. The full list is in [docs/whats_weak.md](docs/whats_weak.md). Code: `src/expected_loss.py` and `sql/loan_years.sql`.
 
+## What would a bad recession do?
+
+The Federal Reserve writes a recession every year and works out what large banks would lose in it. In 2026 that included the US arms of RBC, TD and BMO. I ran the same paths on business loans. In the severe one unemployment goes to 10%.
+
+| | Baseline | Severe recession |
+|---|---|---|
+| Lost over nine quarters, business loans at all US banks, my model | 1.4% | 4.9% |
+| The same for the 32 banks tested, from the Fed's own models | | 9.0% |
+| Lost over nine quarters, the 294,734 loans open here at the end of 2025 | $1.8 billion | $5.9 billion |
+| To set aside at the end of 2025 under IFRS 9 if this path comes | $1.4 billion | $3.1 billion |
+| The same under CECL | $9.9 billion | $14.6 billion |
+
+![Business loans written off at US banks since 1985 and on the two paths](outputs/chart_fed_paths.png)
+
+My number is about half of the Fed's. The worst nine quarters since 1985 cost US banks 4.4% of these loans, and a model that learns from that history lands close to it. The Fed's models go well past anything since 1985. I checked if Covid was hiding a stronger effect. Without those quarters I get 5.1%.
+
+### Three versions failed first
+
+I wrote [the plan](docs/stress_test_plan.md) before I ran the model and added each failure to it.
+
+1. The loan file could not teach it. Write-offs there are booked in batches that do not follow recessions. Adding unemployment made the nine-quarter forecast worse, 53.2% off against 49.1% without it.
+2. So I used the write-off rate of all US banks since 1985. The version that won on 1994 to 2004 multiplied losses as things got worse. Started in June 2007 it said banks would lose 195% of their loans. They lost 3.0%.
+3. I capped it and tried five loan types it had not seen. It still broke on commercial real estate.
+
+The version in the table adds to the bank loss rate instead of multiplying it, so it cannot run away like that. From 2007 to 2023 it was closer than assuming no change on all six loan types. That is not proof, because I picked it after seeing those years. Around Covid it was worse on five of the six.
+
+It also starts too low. The loans here lost $692 million in the first three quarters of 2026 and the baseline said $541 million.
+
+R redoes the bank model and the odds of an early write-off on every push. All 45 numbers have to match Python.
+
 ## Three questions a bank reviewer would ask
 
 A risk reviewer read this and raised three objections. Here is what the data says. Tables: `outputs/risk_open_loans.csv`, `outputs/risk_term_controls.csv`, `outputs/risk_lender_share.csv`. Code: `src/risk_objections.py`.
@@ -116,6 +148,7 @@ The guarantee covers less of small and short loans (54 percent under $50,000, 67
 6. `src/delta_store.py` saves the cleaned loans as a Delta Lake table split by approval year, reads it back, and rebuilds the five summaries from that copy. Every group matches the DuckDB result exactly (949,395 loans, 17 files, see `outputs/delta_check.md`). It uses the delta-rs library, so it needs no Java.
 7. `src/expected_loss.py` follows every loan year by year from 2003, fits two logistic models (written off, paid off) on finished years only, and adds up the expected loss for one year and for life.
 8. `src/spark_pipeline.py` rebuilds the same five summaries with PySpark 3.5 in local mode. It reads the raw files into Spark, runs the same `sql/mart.sql` rules with Spark SQL and compares each group with DuckDB. All 949,395 loans and every loan count match. Rates differ by at most 0.0001, the last rounded digit (see `outputs/spark_check.md`). It needs Java 17 and runs on one laptop, not a cluster.
+9. `src/hadoop_check.py` runs that Spark job on Hadoop. The raw files sit on HDFS and YARN runs the job. All 97 groups match DuckDB in the same way (see `outputs/hadoop_check.md`). It is one GitHub machine, so it proves the job works there and says nothing about speed.
 
 Run it:
 

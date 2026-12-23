@@ -1,0 +1,46 @@
+name,value
+baseline_2026 Q1,0.54860475
+baseline_2026 Q2,0.59461328
+baseline_2026 Q3,0.63148505
+baseline_2026 Q4,0.63148505
+baseline_2027 Q1,0.65922006
+baseline_2027 Q2,0.65922006
+baseline_2027 Q3,0.68695507
+baseline_2027 Q4,0.67781831
+baseline_2028 Q1,0.67781831
+severe_2026 Q1,0.54860475
+severe_2026 Q2,1.93015952
+severe_2026 Q3,2.45452684
+severe_2026 Q4,2.61963795
+severe_2027 Q1,2.65586024
+severe_2027 Q2,2.55405695
+severe_2027 Q3,2.4431169
+severe_2027 Q4,2.26789481
+severe_2028 Q1,2.10213422
+effect_jobless,0.09136757
+effect_spread,0.3687177
+logit_start,-3.60288211
+logit_term_band=2 7 to 10 years,0.51909633
+logit_term_band=3 Over 10 years,-2.21150415
+logit_size_band=2 50K to 150K,-0.58904788
+logit_size_band=3 150K to 350K,-0.64799565
+logit_size_band=4 350K to 1M,-1.59791551
+logit_size_band=5 Over 1M,-2.25185651
+logit_sector=Arts and recreation,0.28071975
+logit_sector=Construction,0.07909753
+logit_sector=Education,0.19086056
+logit_sector=Farming and fishing,-0.71168856
+logit_sector=Finance and insurance,-0.29522439
+logit_sector=Health care,-0.38368683
+logit_sector=Information and media,0.03547018
+logit_sector=Manufacturing,-0.17545118
+logit_sector=Mining and oil,0.16004662
+logit_sector=Other,0.63238587
+logit_sector=Other services,0.14025913
+logit_sector=Professional services,-0.00204548
+logit_sector=Real estate and rental,-0.18314319
+logit_sector=Restaurants and hotels,0.30278294
+logit_sector=Retail,0.26781243
+logit_sector=Transport and storage,0.36398943
+logit_sector=Utilities,-0.07877012
+logit_sector=Wholesale,0.38217577
