@@ -135,7 +135,9 @@ def fit_effects(level: pd.Series, economy: pd.DataFrame, version: Version) -> pd
     names = list(MEASURES[version.measures])
     while names:
         x = economy[names].reindex(level.index - version.lag).to_numpy()
-        solution = np.linalg.lstsq(np.column_stack([np.ones(len(x)), x]), level.to_numpy(), rcond=None)
+        seen = ~np.isnan(x).any(axis=1)  # the Fed's BBB yield starts in late 1988
+        sides = np.column_stack([np.ones(seen.sum()), x[seen]])
+        solution = np.linalg.lstsq(sides, level.to_numpy()[seen], rcond=None)
         effects = pd.Series(solution[0][1:], index=names)
         if (effects >= 0).all():
             return effects
