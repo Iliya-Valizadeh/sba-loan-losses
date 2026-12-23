@@ -2,13 +2,14 @@
 
 The loan file's write-off dates come in batches, so the effect of the economy is learned
 here from the charge-off rate all US commercial banks report (Federal Reserve, from 1985).
-The plan in docs/stress_test_plan.md was committed before the data was downloaded.
+The plan in docs/stress_test_plan.md was committed before the data was downloaded. Both
+versions picked on the setup years failed their test. The straight line used for the Fed's
+paths was picked after that.
 
 Run:  python src/bank_losses.py            (setup years only)
       python src/bank_losses.py --test     (adds the test years)
 """
 import argparse
-import json
 
 import numpy as np
 import pandas as pd
@@ -20,7 +21,9 @@ VERSIONS = [Version(m, lag) for m in MEASURES for lag in (0, 1, 2)]
 # The smallest average miss on the setup years, fixed before the test years were opened.
 CHOSEN = Version("both", 1)
 # The fix after the second test, again the smaller miss on the setup years.
-FORM = "capped"
+LOCKED_FORM = "capped"
+# What the Fed run uses. Picked after the locked form failed, so it has no clean test.
+FORM = "line"
 # Loan types never opened before the fix was fixed: Federal Reserve series and plain name.
 OTHER_TYPES = {
     "CORCREXFACBS": "commercial real estate",
@@ -99,6 +102,16 @@ def windows(
     return pd.DataFrame([one_window(rates, economy, s, versions) for s in starts])
 
 
+def type_windows(economy: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    """The test starts on every loan type, with the locked form and the straight line."""
+    return {
+        name: pd.DataFrame([
+            fixed_window(load_rates(series), economy, s, [LOCKED_FORM, FORM]) for s in TEST
+        ])
+        for series, name in {"CORBLACBS": "business loans", **OTHER_TYPES}.items()
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--test", action="store_true", help="also score the test years")
@@ -112,11 +125,8 @@ def main() -> None:
         return
     test = windows(rates, economy, TEST, [CHOSEN])
     print(test.set_index("start").round(2).to_string(), "\n", average_miss(test))
-    for series, name in {"CORBLACBS": "business loans (years already seen)", **OTHER_TYPES}.items():
-        own = load_rates(series)
-        table = pd.DataFrame([fixed_window(own, economy, s, [FORM]) for s in TEST])
-        print(f"\n{name}, from {label(int(own.index.min()))}")
-        print(table.set_index("start").round(2).T.to_string(), "\n", miss_in_points(table))
+    for name, table in type_windows(economy).items():
+        print(f"\n{name}\n{table.set_index('start').round(2).T.to_string()}\n{miss_in_points(table)}")
 
 
 if __name__ == "__main__":

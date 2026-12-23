@@ -1,0 +1,215 @@
+{
+  "loan_file_test": {
+    "windows": 16,
+    "setup_miss_pct": {
+      "repeat": 65.3,
+      "no_economy": 41.3,
+      "jobless_2": 34.2,
+      "jobless_4": 38.9,
+      "spread_2": 126.5,
+      "spread_4": 62.5,
+      "both_2": 121.2,
+      "both_4": 60.9
+    },
+    "test_miss_pct": {
+      "repeat": 64.3,
+      "no_economy": 49.1,
+      "jobless_2": 53.2
+    }
+  },
+  "bank_test": {
+    "windows": 33,
+    "setup_miss_pct": {
+      "repeat": 92.4,
+      "held_flat": 65.8,
+      "jobless_0": 59.2,
+      "jobless_1": 63.6,
+      "jobless_2": 66.8,
+      "spread_0": 46.9,
+      "spread_1": 41.4,
+      "spread_2": 40.4,
+      "both_0": 34.5,
+      "both_1": 34.1,
+      "both_2": 39.0
+    },
+    "test_miss_pct": {
+      "repeat": 76.8,
+      "held_flat": 63.0,
+      "both_1": 521.1
+    }
+  },
+  "fixed_forms": {
+    "setup_miss_pct": {
+      "repeat": 92.4,
+      "held_flat": 67.2,
+      "line": 42.7,
+      "capped": 30.7
+    },
+    "test_miss_points": {
+      "business loans": {
+        "repeat": 0.97,
+        "held_flat": 0.86,
+        "capped": 2.25,
+        "line": 0.79
+      },
+      "commercial real estate": {
+        "repeat": 1.22,
+        "held_flat": 0.97,
+        "capped": 59.54,
+        "line": 0.75
+      },
+      "leases": {
+        "repeat": 0.54,
+        "held_flat": 0.51,
+        "capped": 0.55,
+        "line": 0.37
+      },
+      "credit cards": {
+        "repeat": 3.76,
+        "held_flat": 3.34,
+        "capped": 3.12,
+        "line": 3.24
+      },
+      "other consumer loans": {
+        "repeat": 1.12,
+        "held_flat": 0.93,
+        "capped": 0.82,
+        "line": 0.72
+      },
+      "home mortgages": {
+        "repeat": 1.13,
+        "held_flat": 0.86,
+        "capped": 1.05,
+        "line": 0.78
+      }
+    },
+    "crisis_miss_points": {
+      "business loans": {
+        "repeat": 2.82,
+        "held_flat": 2.46,
+        "capped": 14.86,
+        "line": 2.46
+      },
+      "commercial real estate": {
+        "repeat": 3.67,
+        "held_flat": 3.16,
+        "capped": 474.37,
+        "line": 1.38
+      },
+      "leases": {
+        "repeat": 1.35,
+        "held_flat": 1.28,
+        "capped": 2.64,
+        "line": 1.0
+      },
+      "credit cards": {
+        "repeat": 8.67,
+        "held_flat": 8.06,
+        "capped": 6.93,
+        "line": 6.1
+      },
+      "other consumer loans": {
+        "repeat": 2.43,
+        "held_flat": 1.8,
+        "capped": 1.62,
+        "line": 0.89
+      },
+      "home mortgages": {
+        "repeat": 3.52,
+        "held_flat": 2.92,
+        "capped": 5.59,
+        "line": 2.39
+      }
+    },
+    "covid_miss_points": {
+      "business loans": {
+        "repeat": 0.16,
+        "held_flat": 0.27,
+        "capped": 0.31,
+        "line": 0.53
+      },
+      "commercial real estate": {
+        "repeat": 0.06,
+        "held_flat": 0.05,
+        "capped": 5.44,
+        "line": 1.6
+      },
+      "leases": {
+        "repeat": 0.3,
+        "held_flat": 0.31,
+        "capped": 0.27,
+        "line": 0.19
+      },
+      "credit cards": {
+        "repeat": 1.46,
+        "held_flat": 1.46,
+        "capped": 2.76,
+        "line": 3.39
+      },
+      "other consumer loans": {
+        "repeat": 0.5,
+        "held_flat": 0.52,
+        "capped": 0.7,
+        "line": 0.83
+      },
+      "home mortgages": {
+        "repeat": 0.08,
+        "held_flat": 0.04,
+        "capped": 0.55,
+        "line": 1.31
+      }
+    }
+  },
+  "fed_2026": {
+    "effect_per_point": {
+      "jobless": 0.091,
+      "spread": 0.369
+    },
+    "nine_quarter_loss_pct": {
+      "baseline": 1.44,
+      "severe": 4.89
+    },
+    "highest_yearly_rate_pct": {
+      "baseline": 0.69,
+      "severe": 2.66
+    },
+    "published_by_the_fed_pct": {
+      "all 32 banks": 9.0,
+      "RBC US Group": 9.8,
+      "BMO Financial Corp": 8.9,
+      "TD Group US": 10.9
+    },
+    "real_2026_pct": {
+      "2026 Q1": 0.59,
+      "2026 Q2": 0.58,
+      "2026 Q3": 0.55
+    },
+    "loan_book": {
+      "loans": 294734,
+      "approved_bn": 165.5,
+      "balance_bn": 132.8,
+      "recent_multiple": 0.47,
+      "baseline": {
+        "highest_multiple": 0.58,
+        "nine_quarter_loss_m": 1633,
+        "nine_quarter_rate_pct": 1.5,
+        "ifrs9_m": 1351,
+        "cecl_m": 9535,
+        "first_three_quarters_m": 479
+      },
+      "severe": {
+        "highest_multiple": 2.23,
+        "nine_quarter_loss_m": 5247,
+        "nine_quarter_rate_pct": 4.9,
+        "ifrs9_m": 2800,
+        "cecl_m": 13796,
+        "first_three_quarters_m": 1330
+      },
+      "real_first_three_quarters_m": 692
+    }
+  },
+  "written_off_odds": {
+    "loans": 432275,
+    "over_10_years_against_up_to_7": 0.171
+  }
+}
