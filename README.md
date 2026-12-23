@@ -148,6 +148,7 @@ The guarantee covers less of small and short loans (54 percent under $50,000, 67
 6. `src/delta_store.py` saves the cleaned loans as a Delta Lake table split by approval year, reads it back, and rebuilds the five summaries from that copy. Every group matches the DuckDB result exactly (949,395 loans, 17 files, see `outputs/delta_check.md`). It uses the delta-rs library, so it needs no Java.
 7. `src/expected_loss.py` follows every loan year by year from 2003, fits two logistic models (written off, paid off) on finished years only, and adds up the expected loss for one year and for life.
 8. `src/spark_pipeline.py` rebuilds the same five summaries with PySpark 3.5 in local mode. It reads the raw files into Spark, runs the same `sql/mart.sql` rules with Spark SQL and compares each group with DuckDB. All 949,395 loans and every loan count match. Rates differ by at most 0.0001, the last rounded digit (see `outputs/spark_check.md`). It needs Java 17 and runs on one laptop, not a cluster.
+9. `src/hadoop_check.py` runs that Spark job on Hadoop. The raw files sit on HDFS and YARN runs the job. All 97 groups match DuckDB in the same way (see `outputs/hadoop_check.md`). It is one GitHub machine, so it proves the job works there and says nothing about speed.
 
 Run it:
 

@@ -79,3 +79,4 @@ Every number in README.md and where it comes from. Re-run `python src/pipeline.p
 | The same around Covid | worse on 5 of 6 | reports/stress_test.json `fixed_forms.covid_miss_points` |
 | Loss on these loans in the first three quarters of 2026, real / baseline | $692 million / $479 million | reports/stress_test.json `real_first_three_quarters_m`, `first_three_quarters_m` |
 | Numbers redone in R | 45 | `Rscript r/recheck.R` in CI, outputs/numbers_to_recheck.csv |
+| Hadoop run, groups that match DuckDB | 97 of 97, rates within 0.0001 | outputs/hadoop_check.md (19 + 5 + 3 + 53 + 17), made by .github/workflows/hadoop.yml |
