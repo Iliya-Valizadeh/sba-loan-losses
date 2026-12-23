@@ -19,15 +19,27 @@ from stress_test import label, load_economy, path_of_times, quarter
 VERSIONS = [Version(m, lag) for m in MEASURES for lag in (0, 1, 2)]
 # The smallest average miss on the setup years, fixed before the test years were opened.
 CHOSEN = Version("both", 1)
+# The fix after the second test, again the smaller miss on the setup years.
+FORM = "capped"
+# Loan types never opened before the fix was fixed: Federal Reserve series and plain name.
+OTHER_TYPES = {
+    "CORCREXFACBS": "commercial real estate",
+    "CORLFRACBS": "leases",
+    "CORCCACBS": "credit cards",
+    "COROCLACBS": "other consumer loans",
+    "CORSFRMACBS": "home mortgages",
+}
 SETUP = range(quarter("1994 Q4"), quarter("2004 Q4") + 1, 2)
 TEST = range(quarter("2007 Q2"), quarter("2023 Q2") + 1, 2)
 
 
-def load_rates() -> pd.Series:
-    """Business loans written off each quarter, percent of balances, at a yearly rate."""
-    table = pd.read_csv(FED / "business_loan_charge_offs.csv")
+def load_rates(series: str = "CORBLACBS") -> pd.Series:
+    """Loans written off each quarter, percent of balances, at a yearly rate."""
+    name = "business_loan_charge_offs" if series == "CORBLACBS" else series
+    table = pd.read_csv(FED / f"{name}.csv")
     dates = pd.to_datetime(table["observation_date"])
-    return pd.Series(table["CORBLACBS"].to_numpy(float), index=dates.dt.year * 4 + dates.dt.quarter - 1)
+    rates = pd.Series(table[series].to_numpy(float), index=dates.dt.year * 4 + dates.dt.quarter - 1)
+    return rates.dropna()
 
 
 def one_window(
@@ -47,6 +59,40 @@ def one_window(
     return row
 
 
+def projection(
+    known: pd.Series, economy: pd.DataFrame, form: str, start: int, count: int = HORIZON
+) -> np.ndarray:
+    """Loss rate in each coming quarter with the chosen measures and lag.
+
+    "line" adds the effect of the economy to the rate. "capped" multiplies the rate, but no
+    measure may leave the range seen so far.
+    """
+    if form == "line":
+        effects = fit_effects(known, economy, CHOSEN)
+        return np.maximum(np.log(path_of_times(known, effects, economy, CHOSEN.lag, start, count)), 0)
+    seen = economy[economy.index <= start]
+    held = economy.clip(lower=seen.min(), upper=seen.max(), axis=1)
+    level = np.log(known.clip(lower=0.01))
+    return path_of_times(level, fit_effects(level, held, CHOSEN), held, CHOSEN.lag, start, count)
+
+
+def fixed_window(rates: pd.Series, economy: pd.DataFrame, start: int, forms: list[str]) -> dict[str, object]:
+    known = rates[rates.index <= start]
+    row: dict[str, object] = {
+        "start": label(start),
+        "real": rates.reindex(range(start + 1, start + HORIZON + 1)).sum() / 4,
+        "repeat": rates.reindex(range(start - HORIZON + 1, start + 1)).sum() / 4,
+        "held_flat": known.iloc[-4:].mean() * HORIZON / 4,
+    }
+    return row | {f: projection(known, economy, f, start).sum() / 4 for f in forms}
+
+
+def miss_in_points(table: pd.DataFrame) -> dict[str, float]:
+    """Average distance from the real nine-quarter loss, in points of the balance."""
+    names = [c for c in table.columns if c not in ("start", "real")]
+    return {n: round(float((table[n] - table["real"]).abs().mean()), 2) for n in names}
+
+
 def windows(
     rates: pd.Series, economy: pd.DataFrame, starts: range, versions: list[Version]
 ) -> pd.DataFrame:
@@ -60,10 +106,17 @@ def main() -> None:
     rates, economy = load_rates(), load_economy("Historic_Domestic")
     setup = windows(rates, economy, SETUP, VERSIONS)
     print(setup.set_index("start").round(2).to_string(), "\n", average_miss(setup))
+    fixes = pd.DataFrame([fixed_window(rates, economy, s, ["line", "capped"]) for s in SETUP])
+    print(fixes.set_index("start").round(2).to_string(), "\n", average_miss(fixes))
     if not args.test:
         return
     test = windows(rates, economy, TEST, [CHOSEN])
     print(test.set_index("start").round(2).to_string(), "\n", average_miss(test))
+    for series, name in {"CORBLACBS": "business loans (years already seen)", **OTHER_TYPES}.items():
+        own = load_rates(series)
+        table = pd.DataFrame([fixed_window(own, economy, s, [FORM]) for s in TEST])
+        print(f"\n{name}, from {label(int(own.index.min()))}")
+        print(table.set_index("start").round(2).T.to_string(), "\n", miss_in_points(table))
 
 
 if __name__ == "__main__":
