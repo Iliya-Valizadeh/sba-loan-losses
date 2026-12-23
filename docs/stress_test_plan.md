@@ -62,3 +62,33 @@ every payment was made on time.
 
 What I expect: the economy helps in 2008 and does little after 2016. The severe path will at
 least double the loss of the baseline.
+
+## What happened, and a second test
+
+Added 2026-12-22, after the test above was scored and before the data below was downloaded.
+
+The economy did not help. Over the 16 test windows the average miss was 53.2% with
+unemployment and 49.1% without it. Repeating the last nine quarters missed by 64.3%. The
+severe path also came out only a little worse than the baseline, which I did not expect.
+
+The reason is in the dates. Write-offs in this file come in batches (2006, 2008, 2010, and
+2015 to 2016) that do not line up with recessions. They look like dates of paperwork.
+A model cannot learn what a recession does from them.
+
+A bank with this problem learns the effect of the economy from outside data. The Federal
+Reserve publishes the share of business loans written off by all US commercial banks, each
+quarter since 1985 ([CORBLACBS](https://fred.stlouisfed.org/series/CORBLACBS)). So:
+
+- Model: the log of that rate against unemployment, the BBB spread or both, acting at
+  once or one or two quarters later. That is nine versions. The start is the average of the last four
+  quarters and the wrong sign becomes zero, as before.
+- Setup: nine-quarter projections started every half year from the end of 1994 to the end of 2004.
+- Test: started every half year from June 2007 to June 2023, scored once. This covers the
+  2008 crisis and Covid.
+- Compared with the last four quarters held flat, and the last nine quarters repeated.
+- Then the winner is fitted on everything to the end of 2025 and run on the Fed's two paths. The
+  loss over nine quarters goes next to the rate the Fed published for business loans. The same
+  effect is put on the loans in this repo to get the amounts under IFRS 9 and CECL.
+
+What I expect: it beats both simple methods over the test windows, mostly because of 2008, and it is too
+high in Covid, when support kept borrowers alive.
