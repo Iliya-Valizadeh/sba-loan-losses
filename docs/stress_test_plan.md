@@ -146,3 +146,12 @@ types, mostly by getting closer in 2008 (on business loans that part is a tie). 
 The straight line is what I use for the Fed's paths, for a reason that does not depend on that column:
 it cannot run away, because each extra point of spread adds the same amount of loss. It has no clean
 test yet. The first one will be the years after 2026.
+
+## A correction before publishing
+
+Added 2026-12-22. The loan book starts from how its losses stood over the last four quarters. I first took
+the average of the logs there, and the plain average for US banks. The two should be the
+same kind, and one very quiet quarter (2025 Q4) pulled the log average down. With the plain average for both, the
+nine-quarter loss goes from $1.6 to $1.8 billion on the baseline and from $5.2 to $5.9 billion on the severe
+path. I had already seen the real losses of early 2026 when I made this change, and it moves
+the baseline closer to them.

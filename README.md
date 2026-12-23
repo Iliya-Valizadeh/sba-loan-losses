@@ -4,7 +4,7 @@ I used the public record of US government backed small business loans (the SBA 7
 
 Then I built the number a bank has to report: how much to set aside for losses that have not happened yet, under IFRS 9 and under the US rule, CECL. I tested it on ten years it had never seen. [Here is what held up and what did not.](#how-much-should-a-bank-set-aside)
 
-Last, I ran the recession the Federal Reserve wrote for its 2026 bank stress test on it. [The severe path takes the losses from $1.6 billion to $5.2 billion.](#what-would-a-bad-recession-do)
+Last, I ran the recession the Federal Reserve wrote for its 2026 bank stress test on it. [The severe path takes the losses from $1.8 billion to $5.9 billion.](#what-would-a-bad-recession-do)
 
 Interactive page with a state map: https://iliya-valizadeh.github.io/sba-loan-losses/
 
@@ -73,9 +73,9 @@ The Federal Reserve writes a recession every year and works out what large banks
 |---|---|---|
 | Lost over nine quarters, business loans at all US banks, my model | 1.4% | 4.9% |
 | The same for the 32 banks tested, from the Fed's own models | | 9.0% |
-| Lost over nine quarters, the 294,734 loans open here at the end of 2025 | $1.6 billion | $5.2 billion |
-| To set aside at the end of 2025 under IFRS 9 if this path comes | $1.4 billion | $2.8 billion |
-| The same under CECL | $9.5 billion | $13.8 billion |
+| Lost over nine quarters, the 294,734 loans open here at the end of 2025 | $1.8 billion | $5.9 billion |
+| To set aside at the end of 2025 under IFRS 9 if this path comes | $1.4 billion | $3.1 billion |
+| The same under CECL | $9.9 billion | $14.6 billion |
 
 ![Business loans written off at US banks since 1985 and on the two paths](outputs/chart_fed_paths.png)
 
@@ -91,7 +91,7 @@ I wrote [the plan](docs/stress_test_plan.md) before I ran the model and added ea
 
 The version in the table adds to the bank loss rate instead of multiplying it, so it cannot run away like that. From 2007 to 2023 it was closer than assuming no change on all six loan types. That is not proof, because I picked it after seeing those years. Around Covid it was worse on five of the six.
 
-It also starts too low. The loans here lost $692 million in the first three quarters of 2026 and the baseline said $479 million.
+It also starts too low. The loans here lost $692 million in the first three quarters of 2026 and the baseline said $541 million.
 
 R redoes the bank model and the odds of an early write-off on every push. All 45 numbers have to match Python.
 

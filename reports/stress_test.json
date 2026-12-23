@@ -199,22 +199,22 @@
       "loans": 294734,
       "approved_bn": 165.5,
       "balance_bn": 132.8,
-      "recent_multiple": 0.47,
+      "recent_multiple": 0.54,
       "baseline": {
-        "highest_multiple": 0.58,
-        "nine_quarter_loss_m": 1633,
-        "nine_quarter_rate_pct": 1.5,
-        "ifrs9_m": 1351,
-        "cecl_m": 9535,
-        "first_three_quarters_m": 479
+        "highest_multiple": 0.65,
+        "nine_quarter_loss_m": 1839,
+        "nine_quarter_rate_pct": 1.7,
+        "ifrs9_m": 1448,
+        "cecl_m": 9896,
+        "first_three_quarters_m": 541
       },
       "severe": {
-        "highest_multiple": 2.23,
-        "nine_quarter_loss_m": 5247,
-        "nine_quarter_rate_pct": 4.9,
-        "ifrs9_m": 2800,
-        "cecl_m": 13796,
-        "first_three_quarters_m": 1330
+        "highest_multiple": 2.52,
+        "nine_quarter_loss_m": 5866,
+        "nine_quarter_rate_pct": 5.5,
+        "ifrs9_m": 3055,
+        "cecl_m": 14628,
+        "first_three_quarters_m": 1499
       },
       "real_first_three_quarters_m": 692
     }

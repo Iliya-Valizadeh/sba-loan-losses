@@ -82,7 +82,8 @@ def loan_book(
     book = cells[cells["q"] == start].reset_index(drop=True)
     normal = st.Normal(past)
     recent = range(start - st.ANCHOR + 1, start + 1)
-    level = float(np.exp(st.times(past, normal).reindex(recent).mean()))
+    # A plain average, like the bank model's own start, so one quiet quarter cannot drag it down.
+    level = float(np.exp(st.times(past, normal).reindex(recent)).mean())
     late = book["late"].to_numpy() == 1
     out: dict[str, object] = {
         "loans": int(book["loans"].sum()),
